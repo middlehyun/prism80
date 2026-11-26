@@ -1,0 +1,1814 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>프리즘(PRISM) 80 — 통합 자기이해 심리검사</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Noto Sans KR', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #F1F5F9;
+    color: #0F172A;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+  .fade-in {
+    animation: fadeIn 0.22s ease-out;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .likert-btn {
+    transition: all 0.14s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .likert-btn:active {
+    transform: scale(0.98);
+  }
+  @media (hover: hover) {
+    .likert-btn-unselected:hover {
+      border-color: #0D9488;
+      background-color: rgba(240, 253, 250, 0.6);
+    }
+  }
+  .narrative-body strong {
+    color: #0F172A;
+    font-weight: 700;
+    background: linear-gradient(transparent 62%, rgba(20, 184, 166, 0.24) 62%);
+    padding: 0 2px;
+    border-radius: 2px;
+  }
+  .card-surface {
+    background-color: #FFFFFF;
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    box-shadow: 0 2px 14px rgba(15, 23, 42, 0.04);
+  }
+  @media print {
+    body { background-color: #FFFFFF !important; }
+    .no-print { display: none !important; }
+    .result-page { display: block !important; margin-bottom: 24px !important; }
+    .domain-panel { display: block !important; margin-bottom: 24px !important; }
+    .card-surface { box-shadow: none !important; border: 1px solid #CBD5E1 !important; break-inside: avoid; }
+  }
+</style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navigation -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 no-print">
+    <div class="max-w-3xl mx-auto px-4 h-14 flex items-center justify-between">
+      <button type="button" id="brandBtn" class="flex items-center gap-2 text-left focus:outline-none">
+        <span class="w-7 h-7 rounded-lg bg-teal-700 text-white font-bold text-sm flex items-center justify-center">P</span>
+        <span class="font-bold text-slate-900 tracking-tight">PRISM 80</span>
+        <span class="hidden sm:inline text-xs text-slate-500 font-medium">통합 자기이해 검사</span>
+      </button>
+      <div class="flex items-center gap-2">
+        <button type="button" id="restartTopBtn" class="hidden text-xs font-medium px-3 py-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 transition">
+          처음으로
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-5 sm:py-9">
+
+    <!-- VIEW 1: INTRO & MBTI INPUT -->
+    <section id="introView" class="fade-in space-y-5">
+      <!-- Hero Banner Card -->
+      <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-teal-900 text-white rounded-3xl p-6 sm:p-9 shadow-md">
+        <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-teal-200 text-xs font-semibold mb-4">
+          <span>80문항 정밀 분석</span>
+          <span class="opacity-50">·</span>
+          <span>약 10분 소요</span>
+          <span class="opacity-50">·</span>
+          <span>서버 저장 없음</span>
+        </div>
+        <h1 class="text-2xl sm:text-[34px] font-bold leading-[1.3] tracking-tight mb-3.5">
+          내가 알던 MBTI와 진짜 내면은<br class="hidden sm:inline"> 얼마나 다를까?
+        </h1>
+        <p class="text-slate-200 text-sm sm:text-base leading-[1.75] max-w-[58ch] mb-6">
+          단순 4글자 유형을 넘어 <strong>성격 · 강점 · 적성 · 응답 솔직도</strong> 4가지 영역을 교차 분석합니다. 연애, 진로, 일상 습관까지 나만의 입체 설명서를 받아보세요.
+        </p>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+          <div class="p-3.5 rounded-2xl bg-white/10 border border-white/10">
+            <div class="text-[11px] font-semibold text-teal-300">영역 1 · 30문항</div>
+            <div class="text-sm font-bold text-white mt-0.5">기질 · 정서</div>
+            <div class="text-[11px] text-slate-300 mt-0.5">타고난 성격 5축</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-white/10 border border-white/10">
+            <div class="text-[11px] font-semibold text-teal-300">영역 2 · 18문항</div>
+            <div class="text-sm font-bold text-white mt-0.5">핵심 강점</div>
+            <div class="text-[11px] text-slate-300 mt-0.5">내 안의 에너지원</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-white/10 border border-white/10">
+            <div class="text-[11px] font-semibold text-indigo-300">영역 3 · 24문항</div>
+            <div class="text-sm font-bold text-white mt-0.5">흥미 · 적성</div>
+            <div class="text-[11px] text-slate-300 mt-0.5">끌리는 환경과 일</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-white/10 border border-white/10">
+            <div class="text-[11px] font-semibold text-indigo-300">영역 4 · 8문항</div>
+            <div class="text-sm font-bold text-white mt-0.5">응답 솔직도</div>
+            <div class="text-[11px] text-slate-300 mt-0.5">포장 · 과신 체크</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 1: MBTI Input & Start Card -->
+      <div class="card-surface rounded-3xl p-6 sm:p-8">
+        <div class="flex items-center gap-2.5 mb-2">
+          <span class="whitespace-nowrap shrink-0 text-xs font-bold px-2.5 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200/70">STEP 1</span>
+          <h2 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">평소 알고 있던 내 MBTI를 선택하세요</h2>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-500 mb-5">검사 결과와 대조해 '보여지고 싶은 모습'과 '실제 기질'의 차이를 분석해 드립니다.</p>
+
+        <div id="mbtiGrid" class="grid grid-cols-4 gap-2 sm:gap-3 mb-5">
+          <div class="space-y-2">
+            <div class="text-[11px] font-semibold text-slate-400 text-center">에너지</div>
+            <button type="button" data-axis="0" data-val="E" class="mbti-toggle w-full py-3 rounded-xl font-bold text-sm border bg-white text-slate-700 border-slate-200 hover:bg-slate-50 transition">E (외향)</button>
+            <button type="button" data-axis="0" data-val="I" class="mbti-toggle w-full py-3 rounded-xl font-bold text-sm border bg-white text-slate-700 border-slate-200 hover:bg-slate-50 transition">I (내향)</button>
+          </div>
+          <div class="space-y-2">
+            <div class="text-[11px] font-semibold text-slate-400 text-center">인식</div>
+            <button type="button" data-axis="1" data-val="S" class="mbti-toggle w-full py-3 rounded-xl font-bold text-sm border bg-white text-slate-700 border-slate-200 hover:bg-slate-50 transition">S (감각)</button>
+            <button type="button" data-axis="1" data-val="N" class="mbti-toggle w-full py-3 rounded-xl font-bold text-sm border bg-white text-slate-700 border-slate-200 hover:bg-slate-50 transition">N (직관)</button>
+          </div>
+          <div class="space-y-2">
+            <div class="text-[11px] font-semibold text-slate-400 text-center">판단</div>
+            <button type="button" data-axis="2" data-val="T" class="mbti-toggle w-full py-3 rounded-xl font-bold text-sm border bg-white text-slate-700 border-slate-200 hover:bg-slate-50 transition">T (사고)</button>
+            <button type="button" data-axis="2" data-val="F" class="mbti-toggle w-full py-3 rounded-xl font-bold text-sm border bg-white text-slate-700 border-slate-200 hover:bg-slate-50 transition">F (감정)</button>
+          </div>
+          <div class="space-y-2">
+            <div class="text-[11px] font-semibold text-slate-400 text-center">생활</div>
+            <button type="button" data-axis="3" data-val="J" class="mbti-toggle w-full py-3 rounded-xl font-bold text-sm border bg-white text-slate-700 border-slate-200 hover:bg-slate-50 transition">J (판단)</button>
+            <button type="button" data-axis="3" data-val="P" class="mbti-toggle w-full py-3 rounded-xl font-bold text-sm border bg-white text-slate-700 border-slate-200 hover:bg-slate-50 transition">P (인식)</button>
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <button type="button" id="mbtiUnknownBtn" class="w-full py-2.5 px-4 rounded-xl border border-dashed border-slate-300 bg-slate-50/70 hover:bg-slate-100 text-xs sm:text-sm font-semibold text-slate-600 transition">
+            MBTI를 잘 모르겠어요 (비교 건너뛰기)
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-50 border border-slate-200/70 rounded-2xl px-4 py-3.5 mb-6">
+          <div class="text-sm text-slate-700">
+            선택된 MBTI: <strong id="selectedMbtiDisplay" class="text-slate-500 text-sm ml-1">아직 선택 안 됨</strong>
+          </div>
+          <div class="flex items-center gap-2 text-xs">
+            <span class="text-slate-500">확신도:</span>
+            <button type="button" data-conf="low" class="conf-btn px-3 py-1 rounded-full border border-slate-200 bg-white text-slate-600 transition">가볍게 앎</button>
+            <button type="button" data-conf="high" class="conf-btn px-3 py-1 rounded-full border border-teal-700 bg-teal-50 text-teal-800 font-semibold transition">확실함</button>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3">
+          <button type="button" id="startQuizBtn" class="flex-1 py-4 px-6 rounded-2xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-base shadow-sm transition">
+            80문항 검사 시작하기 →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: QUIZ INTERFACE (Progress inside top-right of Question Card!) -->
+    <section id="quizView" class="hidden fade-in">
+      <div class="card-surface rounded-2xl p-5 sm:p-8 flex flex-col justify-between">
+        <div>
+          <!-- Top Row inside Card: Left = 질문 N, Right = 진행률 % + Bar -->
+          <div class="flex items-center justify-between gap-3 mb-3">
+            <span id="questionNumberBadge" class="inline-flex items-center text-sm sm:text-base font-bold px-3.5 py-1.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200/70 shrink-0">질문 1</span>
+            <div class="flex items-center gap-2.5 min-w-[120px] sm:min-w-[160px] justify-end">
+              <div class="w-20 sm:w-28 h-2 bg-slate-100 rounded-full overflow-hidden">
+                <div id="progressBar" class="h-full bg-teal-700 rounded-full transition-all duration-300" style="width: 1.25%"></div>
+              </div>
+              <span id="progressCount" class="text-sm sm:text-base font-bold font-mono text-teal-800 shrink-0">1%</span>
+            </div>
+          </div>
+
+          <!-- Cheer Message -->
+          <p id="blockLabel" class="text-xs font-medium text-slate-500 mb-5">가볍게 시작해 볼까요? 평소의 나를 떠올려 보세요.</p>
+
+          <!-- Question Text -->
+          <h2 id="questionText" class="text-xl sm:text-2xl font-bold text-slate-900 leading-relaxed mb-7">
+            문항이 여기에 표시됩니다.
+          </h2>
+        </div>
+
+        <!-- Gradient 5-Point Scale -->
+        <div id="likertOptions" class="space-y-2.5">
+          <button type="button" data-score="5" class="likert-btn likert-btn-unselected w-full flex items-center justify-between px-4 py-3.5 rounded-xl border border-teal-200/80 bg-gradient-to-r from-teal-50/80 to-white text-left">
+            <span class="flex items-center gap-3">
+              <span class="w-3.5 h-3.5 rounded-full bg-teal-700 shrink-0"></span>
+              <span class="font-semibold text-slate-800 text-sm sm:text-base">매우 그렇다</span>
+            </span>
+            <span class="w-16 h-1.5 rounded-full bg-teal-700/80 shrink-0"></span>
+          </button>
+          <button type="button" data-score="4" class="likert-btn likert-btn-unselected w-full flex items-center justify-between px-4 py-3.5 rounded-xl border border-teal-100 bg-gradient-to-r from-teal-50/40 to-white text-left">
+            <span class="flex items-center gap-3">
+              <span class="w-3.5 h-3.5 rounded-full bg-teal-500 shrink-0"></span>
+              <span class="font-semibold text-slate-800 text-sm sm:text-base">그렇다</span>
+            </span>
+            <span class="w-11 h-1.5 rounded-full bg-teal-400/80 shrink-0"></span>
+          </button>
+          <button type="button" data-score="3" class="likert-btn likert-btn-unselected w-full flex items-center justify-between px-4 py-3.5 rounded-xl border border-slate-200 bg-slate-50/50 text-left">
+            <span class="flex items-center gap-3">
+              <span class="w-3.5 h-3.5 rounded-full bg-slate-400 shrink-0"></span>
+              <span class="font-semibold text-slate-800 text-sm sm:text-base">보통이다</span>
+            </span>
+            <span class="w-6 h-1.5 rounded-full bg-slate-300 shrink-0"></span>
+          </button>
+          <button type="button" data-score="2" class="likert-btn likert-btn-unselected w-full flex items-center justify-between px-4 py-3.5 rounded-xl border border-rose-100 bg-gradient-to-r from-rose-50/40 to-white text-left">
+            <span class="flex items-center gap-3">
+              <span class="w-3.5 h-3.5 rounded-full bg-rose-400 shrink-0"></span>
+              <span class="font-semibold text-slate-800 text-sm sm:text-base">그렇지 않다</span>
+            </span>
+            <span class="w-11 h-1.5 rounded-full bg-rose-300/90 shrink-0"></span>
+          </button>
+          <button type="button" data-score="1" class="likert-btn likert-btn-unselected w-full flex items-center justify-between px-4 py-3.5 rounded-xl border border-rose-200/80 bg-gradient-to-r from-rose-50/80 to-white text-left">
+            <span class="flex items-center gap-3">
+              <span class="w-3.5 h-3.5 rounded-full bg-rose-600 shrink-0"></span>
+              <span class="font-semibold text-slate-800 text-sm sm:text-base">전혀 그렇지 않다</span>
+            </span>
+            <span class="w-16 h-1.5 rounded-full bg-rose-500/85 shrink-0"></span>
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between pt-6 mt-6 border-t border-slate-100">
+          <button type="button" id="prevQuestionBtn" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 disabled:opacity-30 disabled:pointer-events-none">
+            ← 이전 문항
+          </button>
+          <button type="button" id="nextQuestionBtn" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-teal-700 text-white hover:bg-teal-800 disabled:bg-slate-200 disabled:text-slate-400 disabled:pointer-events-none transition">
+            다음 문항 →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: PAGINATED RESULT DASHBOARD (5 PAGES) -->
+    <section id="resultView" class="hidden fade-in space-y-6">
+
+      <!-- Shared Link Banner (only shown when opened via #r=...) -->
+      <div id="sharedBanner" class="hidden bg-indigo-900 text-white rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 no-print">
+        <div class="text-sm font-medium">지인이 공유한 <strong>PRISM 80</strong> 결과지입니다. 나도 직접 검사해 볼까요?</div>
+        <button type="button" id="takeMyOwnBtn" class="px-4 py-2 rounded-xl bg-white text-indigo-900 text-xs font-bold hover:bg-indigo-50 transition">
+          나도 80문항 검사하기 →
+        </button>
+      </div>
+
+      <!-- Top Result Page Stepper (5 Pages) -->
+      <nav aria-label="결과 페이지 목차" class="grid grid-cols-5 gap-1.5 sm:gap-2 bg-white p-1.5 rounded-2xl border border-slate-200 shadow-sm no-print">
+        <button type="button" data-rpage="summary" class="rpage-tab py-2.5 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-teal-700 text-white text-center transition">
+          <span class="block opacity-80 text-[10px]">01</span>종합·MBTI
+        </button>
+        <button type="button" data-rpage="domains" class="rpage-tab py-2.5 px-1 rounded-xl text-[11px] sm:text-xs font-semibold text-slate-600 hover:bg-slate-50 text-center transition">
+          <span class="block opacity-70 text-[10px]">02</span>성격·강점·적성
+        </button>
+        <button type="button" data-rpage="love" class="rpage-tab py-2.5 px-1 rounded-xl text-[11px] sm:text-xs font-semibold text-slate-600 hover:bg-slate-50 text-center transition">
+          <span class="block opacity-70 text-[10px]">03</span>연애·관계
+        </button>
+        <button type="button" data-rpage="career" class="rpage-tab py-2.5 px-1 rounded-xl text-[11px] sm:text-xs font-semibold text-slate-600 hover:bg-slate-50 text-center transition">
+          <span class="block opacity-70 text-[10px]">04</span>진로·공부
+        </button>
+        <button type="button" data-rpage="lifestyle" class="rpage-tab py-2.5 px-1 rounded-xl text-[11px] sm:text-xs font-semibold text-slate-600 hover:bg-slate-50 text-center transition">
+          <span class="block opacity-70 text-[10px]">05</span>습관·저장
+        </button>
+      </nav>
+
+      <!-- RESULT PAGE 1: SUMMARY + MBTI GAP + VALIDITY -->
+      <div id="rpage-summary" class="result-page space-y-6">
+        <div class="card-surface rounded-2xl p-6 sm:p-8 border-t-4 border-t-teal-700">
+          <div class="flex flex-wrap items-center gap-2 mb-4">
+            <span id="resultModeBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200/60">80문항 분석 완료</span>
+            <span id="resultMbtiBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200/60">내가 알던 MBTI: ENFJ</span>
+          </div>
+          <h2 id="resultHeadline" class="text-2xl sm:text-[29px] font-bold text-slate-900 leading-[1.38] tracking-tight mb-3.5">
+            종합 프로파일 요약
+          </h2>
+          <p id="resultSubSummary" class="text-slate-600 text-[15px] sm:text-base leading-[1.8] max-w-[65ch]">
+            요약 설명이 여기에 표시됩니다.
+          </p>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-6 border-t border-slate-100">
+            <div class="p-3 rounded-xl bg-slate-50">
+              <div class="text-xs text-slate-500">실제 기질 성향</div>
+              <div id="metricInferredMbti" class="text-lg font-bold text-teal-800 mt-0.5">-</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50">
+              <div class="text-xs text-slate-500">가장 빛나는 강점</div>
+              <div id="metricTopStrength" class="text-lg font-bold text-slate-900 mt-0.5">-</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50">
+              <div class="text-xs text-slate-500">끌리는 활동 적성</div>
+              <div id="metricHollandCode" class="text-base sm:text-lg font-bold text-indigo-700 mt-0.5">-</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50">
+              <div class="text-xs text-slate-500">응답 솔직도</div>
+              <div id="metricValidityGrade" class="text-lg font-bold text-slate-900 mt-0.5">-</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="mbtiGapSection" class="card-surface rounded-2xl p-6 sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <h3 class="text-lg sm:text-xl font-bold text-slate-900">내가 알던 MBTI vs 진짜 내 모습, 어디가 다를까?</h3>
+            <span class="text-xs text-slate-500">100점 만점 기준 비교</span>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed mb-5">
+            기존에 알고 있던 MBTI가 보여주는 이미지와, 80개 일상 행동 문항에서 실제로 측정된 성향 점수를 나란히 세워보았습니다. <strong>두 막대의 높이 차이가 20점 이상 벌어진다면</strong>, 평소 <strong>상황에 맞춰 연기하거나 습관화된 모습</strong>과 <strong>내면의 진짜 에너지</strong>가 서로 다르게 움직이고 있다는 신호입니다.
+          </p>
+          <div class="relative h-80 mb-7">
+            <canvas id="gapChart"></canvas>
+          </div>
+          <div id="gapCardsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+        </div>
+
+        <div class="card-surface rounded-2xl p-6 sm:p-8">
+          <h3 class="text-lg sm:text-xl font-bold text-slate-900 mb-2">응답 타당도 및 자아방어 패턴</h3>
+          <p class="text-sm text-slate-600 mb-5">
+            단순 점수 왜곡 여부를 넘어, 스스로를 어떻게 포장하거나(인상 관리) 과신하는지(자기기만)를 함께 읽어야 내면의 진짜 모습이 보입니다.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-sm font-bold text-slate-900">인상 관리 (좋은 모습 연출)</span>
+                <span id="imScoreLabel" class="text-sm font-mono font-bold text-teal-800">0점</span>
+              </div>
+              <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden mb-2.5">
+                <div id="imBar" class="h-full bg-teal-700" style="width: 0%"></div>
+              </div>
+              <p id="imDesc" class="text-xs text-slate-600 leading-relaxed"></p>
+            </div>
+            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-sm font-bold text-slate-900">자기기만적 고양 (무의식적 과신)</span>
+                <span id="sdeScoreLabel" class="text-sm font-mono font-bold text-indigo-700">0점</span>
+              </div>
+              <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden mb-2.5">
+                <div id="sdeBar" class="h-full bg-indigo-600" style="width: 0%"></div>
+              </div>
+              <p id="sdeDesc" class="text-xs text-slate-600 leading-relaxed"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-end no-print">
+          <button type="button" data-go-rpage="domains" class="rpage-nav-btn w-full sm:w-auto px-6 py-3.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm shadow-sm transition">
+            다음 결과 보기: 02 성격 · 강점 · 적성 심층 해부 →
+          </button>
+        </div>
+      </div>
+
+      <!-- RESULT PAGE 2: 3 DOMAINS DEEP DIVE -->
+      <div id="rpage-domains" class="result-page hidden space-y-6">
+        <div id="secDomains" class="card-surface rounded-2xl p-6 sm:p-8">
+          <div class="mb-6">
+            <span class="inline-block text-xs font-bold text-teal-800 bg-teal-50 px-2.5 py-0.5 rounded-full mb-1.5">총 3개 영역 · 아래 탭을 눌러 각각 확인하세요</span>
+            <h3 class="text-lg sm:text-xl font-bold text-slate-900">영역별 심층 해부</h3>
+            <div class="grid grid-cols-3 gap-2 rounded-2xl bg-slate-100 p-1.5 border border-slate-200 mt-3 no-print">
+              <button type="button" data-tab="big5" class="domain-tab py-3 px-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-teal-900 shadow-sm border border-teal-200 transition text-center">
+                <span class="block text-[11px] font-semibold text-teal-700 mb-0.5">01 · 성격</span>
+                <span>기질 5축</span>
+              </button>
+              <button type="button" data-tab="via" class="domain-tab py-3 px-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition text-center">
+                <span class="block text-[11px] font-medium text-slate-400 mb-0.5">02 · 에너지원</span>
+                <span>핵심 강점</span>
+              </button>
+              <button type="button" data-tab="riasec" class="domain-tab py-3 px-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition text-center">
+                <span class="block text-[11px] font-medium text-slate-400 mb-0.5">03 · 흥미 지도</span>
+                <span>적성 코드</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="tabPanelBig5" class="domain-panel space-y-6">
+            <div id="big5OneLiner" class="p-5 rounded-2xl bg-gradient-to-r from-teal-50 to-slate-50 border-l-4 border-teal-700 text-teal-950 font-bold text-[17px] sm:text-[19px] leading-[1.55] tracking-tight"></div>
+            <div class="relative h-72"><canvas id="big5Chart"></canvas></div>
+            <div id="big5Narrative" class="space-y-4"></div>
+            <div class="border-t border-slate-100 pt-5">
+              <h4 class="text-sm font-bold text-slate-900 mb-3">5가지 성격 축 세부 리포트</h4>
+              <div id="big5Details" class="space-y-3"></div>
+            </div>
+          </div>
+
+          <div id="tabPanelVia" class="domain-panel hidden space-y-6">
+            <div id="viaOneLiner" class="p-5 rounded-2xl bg-gradient-to-r from-teal-50 to-slate-50 border-l-4 border-teal-700 text-teal-950 font-bold text-[17px] sm:text-[19px] leading-[1.55] tracking-tight"></div>
+            <div class="relative h-72"><canvas id="viaChart"></canvas></div>
+            <div id="viaNarrative" class="space-y-4"></div>
+            <div class="border-t border-slate-100 pt-5">
+              <h4 class="text-sm font-bold text-slate-900 mb-3">6대 핵심 강점 순위별 발현 패턴</h4>
+              <div id="viaDetails" class="space-y-3"></div>
+            </div>
+          </div>
+
+          <div id="tabPanelRiasec" class="domain-panel hidden space-y-6">
+            <div id="riasecOneLiner" class="p-5 rounded-2xl bg-gradient-to-r from-indigo-50 to-slate-50 border-l-4 border-indigo-600 text-indigo-950 font-bold text-[17px] sm:text-[19px] leading-[1.55] tracking-tight"></div>
+            <div class="relative h-72"><canvas id="riasecChart"></canvas></div>
+            <div id="riasecNarrative" class="space-y-4"></div>
+            <div class="border-t border-slate-100 pt-5">
+              <h4 class="text-sm font-bold text-slate-900 mb-3">6가지 적성 유형별 적합도</h4>
+              <div id="riasecDetails" class="space-y-3"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col-reverse sm:flex-row justify-between gap-3 no-print">
+          <button type="button" id="domainsPrevBtn" class="px-5 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition">
+            ← 이전: 종합 · MBTI
+          </button>
+          <button type="button" id="domainsNextBtn" class="px-6 py-3.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm shadow-sm transition">
+            다음 영역 보기: 02 핵심 강점 →
+          </button>
+        </div>
+      </div>
+
+      <!-- RESULT PAGE 3: LOVE & RELATIONSHIPS (DEDICATED EXPANDED PAGE) -->
+      <div id="rpage-love" class="result-page hidden space-y-6">
+        <div class="card-surface rounded-2xl p-6 sm:p-8 border-t-4 border-t-rose-500">
+          <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200/70 mb-3">03 · 연애 &amp; 인간관계 심층 리포트</span>
+          <h3 class="text-xl sm:text-2xl font-bold text-slate-900 leading-snug mb-2">당신의 연애 세포와 관계 지도</h3>
+          <p class="text-sm text-slate-600 leading-relaxed mb-6">기질(외향성·우호성·정서 민감성)과 강점을 결합해, 썸 탈 때부터 연애 중 갈등, 친구·팀플·가족 관계까지 낱낱이 파헤쳤습니다.</p>
+          <div id="loveReportBody" class="space-y-5"></div>
+        </div>
+
+        <div class="flex flex-col-reverse sm:flex-row justify-between gap-3 no-print">
+          <button type="button" data-go-rpage="domains" class="rpage-nav-btn px-5 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition">
+            ← 이전: 성격 · 강점 · 적성
+          </button>
+          <button type="button" data-go-rpage="career" class="rpage-nav-btn px-6 py-3.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white font-bold text-sm shadow-sm transition">
+            다음 결과 보기: 04 진로 · 일 · 공부 분석 →
+          </button>
+        </div>
+      </div>
+
+      <!-- RESULT PAGE 4: CAREER & STUDY (DEDICATED EXPANDED PAGE) -->
+      <div id="rpage-career" class="result-page hidden space-y-6">
+        <div class="card-surface rounded-2xl p-6 sm:p-8 border-t-4 border-t-indigo-600">
+          <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200/70 mb-3">04 · 진로 · 일 · 공부 심층 리포트</span>
+          <h3 class="text-xl sm:text-2xl font-bold text-slate-900 leading-snug mb-2">내가 가장 빛나는 무대와 일·공부 방식</h3>
+          <p class="text-sm text-slate-600 leading-relaxed mb-6">흥미 적성(RIASEC)과 성실성·개방성, 핵심 강점을 교차해 어떤 일에서 폭발적으로 성장하고 어떤 환경에서 방전되는지 정리했습니다.</p>
+          <div id="careerReportBody" class="space-y-5"></div>
+        </div>
+
+        <div class="flex flex-col-reverse sm:flex-row justify-between gap-3 no-print">
+          <button type="button" data-go-rpage="love" class="rpage-nav-btn px-5 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition">
+            ← 이전: 연애 &amp; 인간관계
+          </button>
+          <button type="button" data-go-rpage="lifestyle" class="rpage-nav-btn px-6 py-3.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm shadow-sm transition">
+            다음 결과 보기: 05 습관 · 취미 &amp; 저장/공유 →
+          </button>
+        </div>
+      </div>
+
+      <!-- RESULT PAGE 5: LIFESTYLE, HOBBIES + PDF & SHARE LINK -->
+      <div id="rpage-lifestyle" class="result-page hidden space-y-6">
+        <div class="card-surface rounded-2xl p-6 sm:p-8 border-t-4 border-t-teal-700 space-y-5">
+          <div>
+            <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200/70 mb-3">05 · 일상 습관 &amp; 취미 리포트</span>
+            <h3 class="text-xl sm:text-2xl font-bold text-slate-900 leading-snug">나를 지치지 않게 만드는 배터리 관리 &amp; 취미</h3>
+          </div>
+          <div id="lifestyleReportBody" class="space-y-5"></div>
+        </div>
+
+        <!-- Export PDF & Share Result Link -->
+        <div class="bg-slate-900 text-white rounded-2xl p-6 sm:p-8 shadow-sm space-y-5 no-print">
+          <div>
+            <span class="inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-teal-500/20 text-teal-300 border border-teal-400/30 mb-2">결과 소장 및 공유</span>
+            <h3 class="text-lg sm:text-xl font-bold">내 결과지 저장하고 친구에게 공유하기</h3>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1 leading-relaxed">
+              서버에 개인정보를 저장하지 않고, 내 결과 점수만 URL 링크에 담아 바로 공유하거나 전체 페이지를 한 번에 PDF로 저장할 수 있습니다.
+            </p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <button type="button" id="savePdfBtn" class="py-3.5 px-4 rounded-xl bg-white text-slate-900 hover:bg-slate-100 font-bold text-sm transition flex items-center justify-center">
+              <span>PDF 인쇄 / 저장</span>
+            </button>
+            <button type="button" id="downloadReportBtn" class="py-3.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm transition flex items-center justify-center">
+              <span>결과지 파일 다운로드</span>
+            </button>
+            <button type="button" id="shareResultBtn" class="py-3.5 px-4 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold text-sm transition flex items-center justify-center">
+              <span>결과지 링크 복사</span>
+            </button>
+          </div>
+          <div id="pdfNotice" class="hidden text-xs text-amber-200 bg-amber-950/60 border border-amber-700/50 rounded-xl px-4 py-2.5 leading-relaxed">
+            인쇄 창이 열리지 않는 환경(미리보기 또는 카톡 인앱 브라우저)에서는 우측의 <strong>결과지 파일 다운로드</strong>를 이용하거나, Chrome/Safari로 열어 PDF 저장을 눌러주세요.
+          </div>
+          <div id="shareToast" class="hidden text-xs font-semibold text-teal-300 bg-teal-950/60 border border-teal-700/50 rounded-xl px-4 py-2.5">
+            내 결과지 전용 링크가 복사되었습니다! 카톡이나 메모장에 붙여넣어 보세요.
+          </div>
+        </div>
+
+        <div class="flex justify-start no-print">
+          <button type="button" data-go-rpage="career" class="rpage-nav-btn px-5 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition">
+            ← 이전: 진로 · 일 · 공부
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+<script>
+const ITEMS = [
+  // --- BLOCK 1 (Q01 - Q20) ---
+  { id: 1, domain: 'big5', sub: 'E', rev: false, hint: '사회적 에너지', text: '처음 만나는 사람들이 많은 자리에서도 먼저 말을 걸어 분위기를 푸는 편이다.' },
+  { id: 2, domain: 'big5', sub: 'O', rev: false, hint: '지적 호기심', text: '당장 쓸모가 없더라도 새로운 개념이나 낯선 분야의 이야기를 들으면 눈이 반짝인다.' },
+  { id: 3, domain: 'via', sub: 'wisdom', rev: false, hint: '지혜 · 탐구', text: '어떤 문제에 부딪히면 대충 넘어가기보다 근본적인 원인이 무엇인지 끝까지 파고든다.' },
+  { id: 4, domain: 'riasec', sub: 'R', rev: false, hint: '현장 · 실물', text: '가구를 조립하거나 고장 난 물건을 직접 손으로 만져 고치는 과정이 꽤 재미있다.' },
+  { id: 5, domain: 'big5', sub: 'C', rev: true, hint: '계획과 실행', text: '해야 할 일의 마감 기한이 넉넉하면, 미리 조금씩 해두기보다 막판에 몰아서 처리하는 편이다.' },
+  { id: 6, domain: 'big5', sub: 'A', rev: false, hint: '관계 태도', text: '주변 사람이 힘들어할 때 해결책을 제시하기 전에 그 사람의 감정부터 먼저 헤아리려 한다.' },
+  { id: 7, domain: 'validity', sub: 'IM', rev: false, hint: '일상 태도', text: '살면서 다른 사람의 뒷이야기나 험담을 한 번도 해본 적이 없다.' },
+  { id: 8, domain: 'riasec', sub: 'I', rev: false, hint: '탐구 · 분석', text: '어떤 현상을 볼 때 "왜 저런 결과가 나왔을까?" 하고 데이터나 근거를 따져보는 편이다.' },
+  { id: 9, domain: 'big5', sub: 'N', rev: false, hint: '정서 반응', text: '이미 끝난 대화나 사소한 실수가 밤에 자리에 누웠을 때 자꾸 머릿속에 떠오른다.' },
+  { id: 10, domain: 'via', sub: 'courage', rev: false, hint: '용기 · 진정성', text: '다수가 동의하는 분위기라도 내 생각에 맞지 않으면 솔직하게 다른 의견을 말하는 편이다.' },
+  { id: 11, domain: 'big5', sub: 'E', rev: true, hint: '에너지 충전', text: '여럿이 어울리는 모임에 다녀오면 즐거웠더라도 혼자만의 침묵 시간이 반드시 필요하다.' },
+  { id: 12, domain: 'riasec', sub: 'A', rev: false, hint: '예술 · 표현', text: '이미 검증된 무난한 방식보다 나만의 개성이나 미적 감각을 담아 결과물을 만드는 게 좋다.' },
+  { id: 13, domain: 'big5', sub: 'C', rev: false, hint: '생활 습관', text: '물건을 쓴 뒤에는 정해진 자리에 두어야 마음이 편하고, 어질러진 상태가 오래가면 신경이 쓰인다.' },
+  { id: 14, domain: 'via', sub: 'humanity', rev: false, hint: '인간애 · 공감', text: '모임에서 말로 표현하지 않아도 상대방의 표정이나 말투에서 미묘한 기분 변화를 빨리 알아차린다.' },
+  { id: 15, domain: 'big5', sub: 'O', rev: true, hint: '변화 선호', text: '여행이나 식사를 고를 때 새로운 도전보다는 내가 이미 잘 알고 검증된 선택지를 고르는 편이다.' },
+  { id: 16, domain: 'riasec', sub: 'S', rev: false, hint: '사회 · 도움', text: '누군가에게 내가 아는 내용을 알기 쉽게 설명해 주거나 고민을 들어줄 때 보람을 느낀다.' },
+  { id: 17, domain: 'validity', sub: 'SDE', rev: false, hint: '자기 판단', text: '내가 누군가에게 내린 첫인상과 판단은 거의 대부분 나중에 그대로 들어맞는다.' },
+  { id: 18, domain: 'big5', sub: 'A', rev: true, hint: '의사소통', text: '상대방의 주장에 허점이 보이면, 기분이 상할 수 있더라도 바로 지적하고 넘어가는 편이다.' },
+  { id: 19, domain: 'riasec', sub: 'E', rev: false, hint: '진취 · 주도', text: '조별 모임이나 여행을 갈 때 사람들을 설득해 방향을 정하고 판을 이끄는 역할이 편하다.' },
+  { id: 20, domain: 'big5', sub: 'N', rev: true, hint: '감정 회복', text: '예상치 못한 비판을 듣더라도 크게 흔들리지 않고 금방 평정심을 되찾는다.' },
+
+  // --- BLOCK 2 (Q21 - Q40) ---
+  { id: 21, domain: 'via', sub: 'justice', rev: false, hint: '정의 · 공정', text: '친한 사이라도 역할 분담이나 규칙이 불공평하게 돌아간다고 느끼면 그냥 넘기기 어렵다.' },
+  { id: 22, domain: 'riasec', sub: 'C', rev: false, hint: '관습 · 정리', text: '일정표, 가계부, 폴더 정리처럼 항목을 기준에 따라 깔끔하게 분류하고 기록하는 일이 편하다.' },
+  { id: 23, domain: 'big5', sub: 'E', rev: false, hint: '활동성', text: '주말에 아무 약속 없이 집에만 있으면 답답해서라도 바깥 공기나 사람 소리를 찾게 된다.' },
+  { id: 24, domain: 'via', sub: 'temperance', rev: false, hint: '절제 · 조절', text: '감정이 순간적으로 치밀어 오를 때도 말로 내뱉기 전에 한 박자 쉬며 생각을 걸러낸다.' },
+  { id: 25, domain: 'big5', sub: 'O', rev: false, hint: '상상력', text: '현실과 동떨어진 공상이나 "만약 세상이 이렇다면?" 같은 상상을 자주 즐기는 편이다.' },
+  { id: 26, domain: 'riasec', sub: 'I', rev: false, hint: '탐구 · 추론', text: '단순 암기나 반복 연습보다 복잡한 퍼즐, 추리, 원리 파악에 시간을 쏟는 것이 즐겁다.' },
+  { id: 27, domain: 'big5', sub: 'C', rev: true, hint: '자기 통제', text: '계획표를 야심 차게 세워두어도 며칠 지나지 않아 흐지부지되는 경우가 꽤 있다.' },
+  { id: 28, domain: 'via', sub: 'transcendence', rev: false, hint: '초월 · 감상', text: '풍경, 음악, 글귀 같은 일상 속 작은 아름다움에서 남들보다 깊은 감동을 자주 받는다.' },
+  { id: 29, domain: 'validity', sub: 'IM', rev: false, hint: '규범 준수', text: '아무리 사소한 약속이나 규칙이라도 살면서 한 번도 어겨본 적이 없다.' },
+  { id: 30, domain: 'big5', sub: 'A', rev: false, hint: '갈등 대처', text: '내 의견과 다르더라도 분위기가 험악해지는 것이 싫어서 반론을 삼킬 때가 많다.' },
+  { id: 31, domain: 'riasec', sub: 'R', rev: false, hint: '현장 · 야외', text: '책상 앞에만 앉아 있기보다 몸을 움직이거나 도구를 다루며 눈에 보이는 결과를 만드는 게 좋다.' },
+  { id: 32, domain: 'big5', sub: 'N', rev: false, hint: '불안 민감성', text: '아직 일어나지 않은 미래의 최악의 상황을 미리 떠올리며 걱정할 때가 종종 있다.' },
+  { id: 33, domain: 'via', sub: 'wisdom', rev: false, hint: '지혜 · 다각도', text: '중요한 결정을 내릴 때 한쪽 입장만 듣지 않고 반대편 논리까지 찾아본 뒤 판단한다.' },
+  { id: 34, domain: 'big5', sub: 'E', rev: true, hint: '자기 노출', text: '여러 사람이 있는 자리에서는 말하기보다 주로 듣는 편을 택하고, 주목받는 게 부담스럽다.' },
+  { id: 35, domain: 'riasec', sub: 'A', rev: false, hint: '예술 · 창작', text: '글쓰기, 그림, 영상, 디자인, 음악 등 내 머릿속 이미지를 바깥으로 표현하는 활동에 끌린다.' },
+  { id: 36, domain: 'big5', sub: 'C', rev: false, hint: '완수 의지', text: '한번 시작한 일이나 약속은 귀찮아지더라도 내가 정한 기준치까지는 끝내 마무리를 짓는다.' },
+  { id: 37, domain: 'validity', sub: 'SDE', rev: false, hint: '자기 확신', text: '나는 어떤 돌발 상황이 닥쳐도 항상 완벽하게 이성적인 판단을 내린다.' },
+  { id: 38, domain: 'via', sub: 'courage', rev: false, hint: '용기 · 끈기', text: '중간에 실패하거나 막히는 구간이 나와도 목표를 쉽게 포기하지 않고 다시 방법을 찾는다.' },
+  { id: 39, domain: 'riasec', sub: 'S', rev: false, hint: '사회 · 협력', text: '혼자 경쟁해서 이기는 것보다 여럿이 서로 도우며 함께 성장하는 분위기가 훨씬 좋다.' },
+  { id: 40, domain: 'big5', sub: 'O', rev: true, hint: '실용성', text: '추상적인 철학이나 상징적인 예술 작품보다는 당장 생활에 도움이 되는 실용적인 정보가 좋다.' },
+
+  // --- BLOCK 3 (Q41 - Q60) ---
+  { id: 41, domain: 'big5', sub: 'A', rev: true, hint: '신뢰와 경계', text: '누군가 나에게 이유 없이 호의를 베풀면, 순수하게 받아들이기보다 속마음을 한 번쯤 의심하게 된다.' },
+  { id: 42, domain: 'riasec', sub: 'E', rev: false, hint: '진취 · 설득', text: '내 아이디어나 제안을 다른 사람에게 설명해 동의를 얻어내는 과정이 흥미롭다.' },
+  { id: 43, domain: 'big5', sub: 'N', rev: true, hint: '스트레스 내성', text: '바쁜 일정이나 돌발 변수가 겹쳐도 머리가 하얘지기보다 차분하게 우선순위를 정한다.' },
+  { id: 44, domain: 'via', sub: 'humanity', rev: false, hint: '인간애 · 배려', text: '별것 아닌 일이라도 주변 사람에게 작은 도움이나 따뜻한 말을 건네는 것이 자연스럽다.' },
+  { id: 45, domain: 'riasec', sub: 'C', rev: false, hint: '관습 · 정확성', text: '문서나 숫자, 세부 조건에서 사소한 오류나 오탈자를 찾아내 정확히 맞추는 데 강점이 있다.' },
+  { id: 46, domain: 'big5', sub: 'E', rev: false, hint: '주도적 소통', text: '대화 중 어색한 정적이 흐르면 내가 먼저 화제를 꺼내 흐름을 이어가는 편이다.' },
+  { id: 47, domain: 'via', sub: 'justice', rev: false, hint: '정의 · 팀워크', text: '단체 활동을 할 때 내 개인적인 이익보다 팀 전체의 조화와 목표 달성을 우선시한다.' },
+  { id: 48, domain: 'big5', sub: 'O', rev: false, hint: '문화적 개방성', text: '내 가치관과 전혀 다른 삶의 방식이나 낯선 문화에 대해서도 거부감보다 호기심이 앞선다.' },
+  { id: 49, domain: 'validity', sub: 'IM', rev: false, hint: '감정 통제', text: '지금까지 살아오면서 다른 사람에게 질투심이나 부러움을 느껴본 적이 단 한 번도 없다.' },
+  { id: 50, domain: 'riasec', sub: 'R', rev: false, hint: '현장 · 기술', text: '전자기기나 기계, 컴퓨터 하드웨어가 어떤 원리로 작동하는지 직접 분해·조립해 보고 싶다.' },
+  { id: 51, domain: 'big5', sub: 'C', rev: true, hint: '즉흥성', text: '여행이나 하루 일정을 짤 때 세부 시간표를 정하기보다 그날 기분에 따라 움직이는 게 편하다.' },
+  { id: 52, domain: 'via', sub: 'temperance', rev: false, hint: '절제 · 신중', text: '큰 지출이나 중요한 선택을 앞두고 충동적으로 움직이기보다 충분히 따져보고 결정한다.' },
+  { id: 53, domain: 'riasec', sub: 'I', rev: false, hint: '탐구 · 심층', text: '겉으로 드러난 결과만 받아들이기보다 관련 자료나 논문을 찾아 사실 여부를 검증하는 편이다.' },
+  { id: 54, domain: 'big5', sub: 'A', rev: false, hint: '용서와 포용', text: '누군가 나에게 서운한 행동을 해도 오래 원망하기보다 상대의 사정을 이해해 보려 한다.' },
+  { id: 55, domain: 'big5', sub: 'N', rev: false, hint: '감정 기복', text: '사소한 계기에도 기분이 갑자기 가라앉거나 예민해지는 날이 꽤 자주 있는 편이다.' },
+  { id: 56, domain: 'via', sub: 'transcendence', rev: false, hint: '초월 · 낙관', text: '어려운 시기를 겪을 때도 "이 경험이 결국 나에게 어떤 의미가 될 것"이라는 희망을 잃지 않는다.' },
+  { id: 57, domain: 'riasec', sub: 'A', rev: false, hint: '예술 · 독창성', text: '정해진 틀이나 매뉴얼을 그대로 따라야 하는 환경에서는 금방 답답함과 지루함을 느낀다.' },
+  { id: 58, domain: 'validity', sub: 'SDE', rev: false, hint: '자아 평가', text: '나는 내가 가진 모든 단점과 한계를 이미 100% 정확하게 파악하고 있다.' },
+  { id: 59, domain: 'big5', sub: 'E', rev: true, hint: '고독 선호', text: '여러 사람과 시끌벅적하게 어울리는 것보다 친한 한두 명과 조용히 깊게 대화하는 편이 훨씬 좋다.' },
+  { id: 60, domain: 'riasec', sub: 'S', rev: false, hint: '사회 · 돌봄', text: '낯선 사람이나 도움이 필요한 사람을 보면 먼저 다가가 길을 안내하거나 손을 보태고 싶다.' },
+
+  // --- BLOCK 4 (Q61 - Q80) ---
+  { id: 61, domain: 'big5', sub: 'O', rev: true, hint: '안정 지향', text: '익숙한 일상이 갑자기 바뀌는 것보다 예측 가능하고 변함없는 루틴이 마음 편하다.' },
+  { id: 62, domain: 'via', sub: 'wisdom', rev: false, hint: '지혜 · 창의', text: '기존에 없던 새로운 아이디어나 조합을 떠올려 주변 사람들을 놀라게 할 때가 종종 있다.' },
+  { id: 63, domain: 'riasec', sub: 'E', rev: false, hint: '진취 · 성취', text: '뚜렷한 목표와 경쟁이 있는 환경에서 성과를 내고 인정받을 때 가장 큰 성취감을 느낀다.' },
+  { id: 64, domain: 'big5', sub: 'C', rev: false, hint: '체계성', text: '중요한 과제나 준비물이 있으면 전날 밤이 아니라 며칠 전부터 체크리스트를 만들어 챙긴다.' },
+  { id: 65, domain: 'big5', sub: 'A', rev: true, hint: '경쟁심', text: '타인에게 양보해서 손해를 보느니, 조금 껄끄럽더라도 내 몫을 확실하게 챙기는 편이 낫다.' },
+  { id: 66, domain: 'riasec', sub: 'C', rev: false, hint: '관습 · 안정', text: '모호하고 매번 기준이 바뀌는 일보다 명확한 규칙과 절차가 정해진 환경에서 실력을 발휘한다.' },
+  { id: 67, domain: 'via', sub: 'courage', rev: false, hint: '용기 · 도전', text: '결과가 불확실해 남들이 망설이는 일이라도, 내가 옳거나 해보고 싶다고 느끼면 먼저 발을 내딛는다.' },
+  { id: 68, domain: 'big5', sub: 'N', rev: true, hint: '정서 안정', text: '주변 사람들의 평가나 시선 때문에 스스로를 지나치게 검열하는 편은 아니다.' },
+  { id: 69, domain: 'validity', sub: 'IM', rev: false, hint: '완벽한 양심', text: '실수로 떨어져 있는 소액의 동전이나 남의 물건을 보고도 잠깐이라도 갖고 싶다는 생각을 해본 적이 없다.' },
+  { id: 70, domain: 'riasec', sub: 'R', rev: false, hint: '현장 · 체험', text: '이론으로만 배우는 것보다 직접 야외에 나가거나 실습을 통해 몸으로 부딪치며 배우는 게 좋다.' },
+  { id: 71, domain: 'via', sub: 'humanity', rev: false, hint: '인간애 · 경청', text: '대화를 나눌 때 내 말을 하기보다 상대의 이야기에 끝까지 귀 기울여 주는 편이라는 말을 자주 듣는다.' },
+  { id: 72, domain: 'riasec', sub: 'E', rev: false, hint: '진취 · 기획', text: '친구들과 모임이나 작은 이벤트를 잡을 때 직접 장소를 섭외하고 일정을 조율하는 과정이 재미있다.' },
+  { id: 73, domain: 'riasec', sub: 'I', rev: false, hint: '탐구 · 분석', text: '사람과 부대끼며 설득하는 일보다 조용히 자료를 분석하고 문제를 해결하는 시간이 더 잘 맞는다.' },
+  { id: 74, domain: 'via', sub: 'justice', rev: false, hint: '정의 · 책임', text: '누군가 리더를 맡아야 하는 상황에서 책임감이 생겨 자발적으로 총대를 메는 편이다.' },
+  { id: 75, domain: 'riasec', sub: 'C', rev: false, hint: '관습 · 체계', text: '영수증, 사진, 파일 등을 날짜와 주제별로 폴더에 차곡차곡 정리해 두면 마음이 놓인다.' },
+  { id: 76, domain: 'riasec', sub: 'A', rev: false, hint: '예술 · 감성', text: '사물이나 공간의 색감, 배치, 분위기 같은 디테일에 남들보다 예민하게 반응하는 편이다.' },
+  { id: 77, domain: 'via', sub: 'temperance', rev: false, hint: '절제 · 겸손', text: '내가 잘해낸 일이라도 과장해서 뽐내기보다 담담하게 받아들이고 주변 공을 인정하는 편이다.' },
+  { id: 78, domain: 'validity', sub: 'SDE', rev: false, hint: '후회 없음', text: '나는 내가 내린 중요한 선택에 대해 나중에 후회하거나 흔들리는 일이 거의 없다.' },
+  { id: 79, domain: 'riasec', sub: 'S', rev: false, hint: '사회 · 공감', text: '누군가 진로나 인간관계 고민을 털어놓을 때 함께 해결 방향을 찾아주는 시간이 전혀 아깝지 않다.' },
+  { id: 80, domain: 'via', sub: 'transcendence', rev: false, hint: '초월 · 유머', text: '답답하고 무거운 상황에서도 유머나 여유를 잃지 않고 주변 공기를 가볍게 만들려 한다.' }
+];
+
+const state = {
+  mbtiKnown: true,
+  mbti: [null, null, null, null],
+  mbtiConf: 'high',
+  currentIndex: 0,
+  answers: {},
+  isDemo: false,
+  isSharedView: false,
+  currentRPage: 'summary',
+  latestScores: null,
+  charts: {}
+};
+
+const introView = document.getElementById('introView');
+const quizView = document.getElementById('quizView');
+const resultView = document.getElementById('resultView');
+
+const brandBtn = document.getElementById('brandBtn');
+const restartTopBtn = document.getElementById('restartTopBtn');
+const startQuizBtn = document.getElementById('startQuizBtn');
+const mbtiUnknownBtn = document.getElementById('mbtiUnknownBtn');
+const selectedMbtiDisplay = document.getElementById('selectedMbtiDisplay');
+const sharedBanner = document.getElementById('sharedBanner');
+const takeMyOwnBtn = document.getElementById('takeMyOwnBtn');
+
+const blockLabel = document.getElementById('blockLabel');
+const progressCount = document.getElementById('progressCount');
+const progressBar = document.getElementById('progressBar');
+const questionNumberBadge = document.getElementById('questionNumberBadge');
+const questionText = document.getElementById('questionText');
+const prevQuestionBtn = document.getElementById('prevQuestionBtn');
+const nextQuestionBtn = document.getElementById('nextQuestionBtn');
+
+// =========================================================================
+// INTRO & NAVIGATION
+// =========================================================================
+function updateMbtiUI() {
+  document.querySelectorAll('.mbti-toggle').forEach(btn => {
+    const axis = Number(btn.dataset.axis);
+    const val = btn.dataset.val;
+    const active = state.mbtiKnown && state.mbti[axis] === val;
+    btn.className = active
+      ? 'mbti-toggle w-full py-2.5 rounded-xl font-bold text-sm border bg-teal-700 text-white border-teal-700'
+      : 'mbti-toggle w-full py-2.5 rounded-xl font-bold text-sm border bg-white text-slate-700 border-slate-200 hover:bg-slate-50';
+  });
+
+  if (state.mbtiKnown) {
+    const filled = state.mbti.map(v => v || '_').join('');
+    if (state.mbti.every(Boolean)) {
+      selectedMbtiDisplay.textContent = filled;
+      selectedMbtiDisplay.className = 'text-teal-800 text-base font-bold ml-1';
+    } else if (state.mbti.some(Boolean)) {
+      selectedMbtiDisplay.textContent = `${filled} (나머지 글자도 눌러주세요)`;
+      selectedMbtiDisplay.className = 'text-amber-700 text-sm font-semibold ml-1';
+    } else {
+      selectedMbtiDisplay.textContent = '아직 선택 안 됨';
+      selectedMbtiDisplay.className = 'text-slate-500 text-sm ml-1';
+    }
+    mbtiUnknownBtn.textContent = 'MBTI를 잘 모르겠어요 (비교 건너뛰기)';
+    mbtiUnknownBtn.className = 'w-full py-2.5 px-4 rounded-xl border border-dashed border-slate-300 bg-slate-50/70 hover:bg-slate-100 text-xs sm:text-sm font-semibold text-slate-600 transition';
+  } else {
+    selectedMbtiDisplay.textContent = '미입력 (비교 건너뜀)';
+    selectedMbtiDisplay.className = 'text-slate-600 text-sm font-semibold ml-1';
+    mbtiUnknownBtn.textContent = '비교 건너뛰기 선택됨 · 다시 MBTI 고르려면 누르세요';
+    mbtiUnknownBtn.className = 'w-full py-2.5 px-4 rounded-xl border border-slate-800 bg-slate-800 text-xs sm:text-sm font-semibold text-white transition';
+  }
+}
+
+document.querySelectorAll('.mbti-toggle').forEach(btn => {
+  btn.addEventListener('click', () => {
+    state.mbtiKnown = true;
+    state.mbti[Number(btn.dataset.axis)] = btn.dataset.val;
+    updateMbtiUI();
+  });
+});
+
+mbtiUnknownBtn.addEventListener('click', () => {
+  state.mbtiKnown = !state.mbtiKnown;
+  updateMbtiUI();
+});
+
+document.querySelectorAll('.conf-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    state.mbtiConf = btn.dataset.conf;
+    document.querySelectorAll('.conf-btn').forEach(b => {
+      b.className = b.dataset.conf === state.mbtiConf
+        ? 'conf-btn px-2.5 py-1 rounded-lg border border-teal-700 bg-teal-50 text-teal-800 font-semibold'
+        : 'conf-btn px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-slate-600';
+    });
+  });
+});
+
+function showView(viewName) {
+  introView.classList.add('hidden');
+  quizView.classList.add('hidden');
+  resultView.classList.add('hidden');
+  if (viewName === 'intro') {
+    introView.classList.remove('hidden');
+    restartTopBtn.classList.add('hidden');
+  } else if (viewName === 'quiz') {
+    quizView.classList.remove('hidden');
+    restartTopBtn.classList.remove('hidden');
+  } else {
+    resultView.classList.remove('hidden');
+    restartTopBtn.classList.remove('hidden');
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function resetToIntro() {
+  state.isSharedView = false;
+  sharedBanner.classList.add('hidden');
+  if (window.location.hash && window.location.hash.startsWith('#r=')) {
+    history.replaceState(null, '', window.location.pathname + window.location.search);
+  }
+  showView('intro');
+}
+
+startQuizBtn.addEventListener('click', () => {
+  if (!state.mbti.every(Boolean)) {
+    state.mbtiKnown = false;
+  }
+  state.isDemo = false;
+  state.isSharedView = false;
+  sharedBanner.classList.add('hidden');
+  state.currentIndex = 0;
+  state.answers = {};
+  renderQuestion();
+  showView('quiz');
+});
+
+brandBtn.addEventListener('click', resetToIntro);
+restartTopBtn.addEventListener('click', resetToIntro);
+takeMyOwnBtn.addEventListener('click', resetToIntro);
+
+// =========================================================================
+// QUIZ INTERACTION (No auto-advance, clean mobile state)
+// =========================================================================
+function renderQuestion() {
+  const item = ITEMS[state.currentIndex];
+  const qNum = state.currentIndex + 1;
+  const pct = Math.round((qNum / ITEMS.length) * 100);
+
+  let cheerMsg = '가볍게 시작해 볼까요? 평소의 나를 떠올려 보세요.';
+  if (pct >= 90) {
+    cheerMsg = '진짜 마지막 몇 문항! 곧 내면 분석 리포트가 열립니다.';
+  } else if (pct >= 75) {
+    cheerMsg = '거의 다 왔어요! 조금만 더 가면 결과를 볼 수 있어요.';
+  } else if (pct >= 50) {
+    cheerMsg = '벌써 절반을 넘었어요! 지금처럼 솔직하게 쭉 가봐요.';
+  } else if (pct >= 25) {
+    cheerMsg = '4분의 1 통과! 좋은 페이스로 잘 가고 있어요.';
+  }
+
+  blockLabel.textContent = cheerMsg;
+  progressCount.textContent = `${pct}%`;
+  progressBar.style.width = `${(qNum / ITEMS.length) * 100}%`;
+  questionNumberBadge.textContent = `질문 ${qNum}`;
+  questionText.textContent = item.text;
+
+  if (document.activeElement && typeof document.activeElement.blur === 'function') {
+    document.activeElement.blur();
+  }
+  const saved = state.answers[item.id];
+  const baseStyles = {
+    5: {
+      sel: 'likert-btn w-full flex items-center justify-between px-4 py-3.5 rounded-xl border-2 border-teal-700 bg-teal-50 shadow-sm text-left',
+      unsel: 'likert-btn likert-btn-unselected w-full flex items-center justify-between px-4 py-3.5 rounded-xl border border-teal-200/80 bg-gradient-to-r from-teal-50/80 to-white text-left'
+    },
+    4: {
+      sel: 'likert-btn w-full flex items-center justify-between px-4 py-3.5 rounded-xl border-2 border-teal-600 bg-teal-50/80 shadow-sm text-left',
+      unsel: 'likert-btn likert-btn-unselected w-full flex items-center justify-between px-4 py-3.5 rounded-xl border border-teal-100 bg-gradient-to-r from-teal-50/40 to-white text-left'
+    },
+    3: {
+      sel: 'likert-btn w-full flex items-center justify-between px-4 py-3.5 rounded-xl border-2 border-slate-600 bg-slate-100 shadow-sm text-left',
+      unsel: 'likert-btn likert-btn-unselected w-full flex items-center justify-between px-4 py-3.5 rounded-xl border border-slate-200 bg-slate-50/50 text-left'
+    },
+    2: {
+      sel: 'likert-btn w-full flex items-center justify-between px-4 py-3.5 rounded-xl border-2 border-rose-500 bg-rose-50/80 shadow-sm text-left',
+      unsel: 'likert-btn likert-btn-unselected w-full flex items-center justify-between px-4 py-3.5 rounded-xl border border-rose-100 bg-gradient-to-r from-rose-50/40 to-white text-left'
+    },
+    1: {
+      sel: 'likert-btn w-full flex items-center justify-between px-4 py-3.5 rounded-xl border-2 border-rose-600 bg-rose-50 shadow-sm text-left',
+      unsel: 'likert-btn likert-btn-unselected w-full flex items-center justify-between px-4 py-3.5 rounded-xl border border-rose-200/80 bg-gradient-to-r from-rose-50/80 to-white text-left'
+    }
+  };
+  document.querySelectorAll('.likert-btn').forEach(btn => {
+    const score = Number(btn.dataset.score);
+    btn.className = saved === score ? baseStyles[score].sel : baseStyles[score].unsel;
+  });
+
+  prevQuestionBtn.disabled = state.currentIndex === 0;
+  nextQuestionBtn.disabled = !saved;
+  nextQuestionBtn.textContent = state.currentIndex === ITEMS.length - 1 ? '결과 분석하기 →' : '다음 문항 →';
+}
+
+document.querySelectorAll('.likert-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = ITEMS[state.currentIndex];
+    state.answers[item.id] = Number(btn.dataset.score);
+    renderQuestion();
+  });
+});
+
+prevQuestionBtn.addEventListener('click', () => {
+  if (state.currentIndex > 0) {
+    state.currentIndex -= 1;
+    renderQuestion();
+  }
+});
+
+nextQuestionBtn.addEventListener('click', () => {
+  const item = ITEMS[state.currentIndex];
+  if (!state.answers[item.id]) return;
+  if (state.currentIndex < ITEMS.length - 1) {
+    state.currentIndex += 1;
+    renderQuestion();
+  } else {
+    computeAndShowResults(false);
+  }
+});
+
+// =========================================================================
+// RESULT PAGINATION (5 PAGES)
+// =========================================================================
+function switchResultPage(pageName) {
+  state.currentRPage = pageName;
+  document.querySelectorAll('.result-page').forEach(p => {
+    p.classList.toggle('hidden', p.id !== `rpage-${pageName}`);
+  });
+  document.querySelectorAll('.rpage-tab').forEach(t => {
+    const active = t.dataset.rpage === pageName;
+    t.className = active
+      ? 'rpage-tab py-2.5 px-1 rounded-xl text-[11px] sm:text-xs font-bold bg-teal-700 text-white text-center transition'
+      : 'rpage-tab py-2.5 px-1 rounded-xl text-[11px] sm:text-xs font-semibold text-slate-600 hover:bg-slate-50 text-center transition';
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+document.querySelectorAll('.rpage-tab').forEach(tab => {
+  tab.addEventListener('click', () => switchResultPage(tab.dataset.rpage));
+});
+
+document.querySelectorAll('.rpage-nav-btn').forEach(btn => {
+  btn.addEventListener('click', () => switchResultPage(btn.dataset.goRpage));
+});
+
+// =========================================================================
+// SCORING & RENDERING
+// =========================================================================
+function toPercent(sum, count) {
+  if (!count) return 0;
+  return Math.round(((sum - count) / (count * 4)) * 100);
+}
+
+function quoteBlock(title, body) {
+  return `
+    <div class="rounded-2xl bg-slate-50/90 border border-slate-200/80 p-5 sm:p-6 space-y-3">
+      <div class="flex items-start gap-2.5">
+        <span class="w-1.5 h-5 rounded-full bg-teal-700 shrink-0 mt-0.5"></span>
+        <h5 class="font-bold text-slate-900 text-[16px] sm:text-[18px] leading-snug tracking-tight">${title}</h5>
+      </div>
+      <div class="narrative-body text-slate-700 text-[15px] sm:text-[15.5px] leading-[1.85] space-y-2.5 pl-4">${body}</div>
+    </div>
+  `;
+}
+
+function scoreBarHtml(score, accent = 'teal') {
+  const barColor = accent === 'indigo' ? 'bg-indigo-600' : 'bg-teal-700';
+  const badgeColor = score >= 65
+    ? (accent === 'indigo' ? 'bg-indigo-100 text-indigo-800' : 'bg-teal-100 text-teal-800')
+    : (score < 40 ? 'bg-amber-100 text-amber-800' : 'bg-slate-200 text-slate-700');
+  return { barColor, badgeColor };
+}
+
+function computeAndShowResults(isDemo) {
+  const sums = {
+    big5: { O: 0, C: 0, E: 0, A: 0, N: 0 },
+    via: { wisdom: 0, courage: 0, humanity: 0, justice: 0, temperance: 0, transcendence: 0 },
+    riasec: { R: 0, I: 0, A: 0, S: 0, E: 0, C: 0 },
+    validity: { IM: 0, SDE: 0 }
+  };
+  const counts = {
+    big5: { O: 0, C: 0, E: 0, A: 0, N: 0 },
+    via: { wisdom: 0, courage: 0, humanity: 0, justice: 0, temperance: 0, transcendence: 0 },
+    riasec: { R: 0, I: 0, A: 0, S: 0, E: 0, C: 0 },
+    validity: { IM: 0, SDE: 0 }
+  };
+
+  ITEMS.forEach(item => {
+    const raw = state.answers[item.id] || 3;
+    const scored = item.rev ? (6 - raw) : raw;
+    sums[item.domain][item.sub] += scored;
+    counts[item.domain][item.sub] += 1;
+  });
+
+  const big5 = {};
+  Object.keys(sums.big5).forEach(k => { big5[k] = toPercent(sums.big5[k], counts.big5[k]); });
+  const via = {};
+  Object.keys(sums.via).forEach(k => { via[k] = toPercent(sums.via[k], counts.via[k]); });
+  const riasec = {};
+  Object.keys(sums.riasec).forEach(k => { riasec[k] = toPercent(sums.riasec[k], counts.riasec[k]); });
+  const validity = {
+    IM: toPercent(sums.validity.IM, counts.validity.IM),
+    SDE: toPercent(sums.validity.SDE, counts.validity.SDE)
+  };
+
+  renderAllResultSections({ big5, via, riasec, validity, mbtiKnown: state.mbtiKnown, mbti: state.mbti }, isDemo, false);
+}
+
+function renderAllResultSections(payload, isDemo, isShared) {
+  const { big5, via, riasec, validity, mbtiKnown, mbti } = payload;
+  state.latestScores = payload;
+  state.mbtiKnown = mbtiKnown;
+  state.mbti = mbti;
+
+  const inferred = [
+    big5.E >= 50 ? 'E' : 'I',
+    big5.O >= 50 ? 'N' : 'S',
+    big5.A >= 50 ? 'F' : 'T',
+    big5.C >= 50 ? 'J' : 'P'
+  ].join('');
+
+  const viaShort = {
+    wisdom: '지혜(탐구·창의)', courage: '용기(진정·끈기)',
+    humanity: '인간애(공감·배려)', justice: '정의(공정·팀워크)',
+    temperance: '절제(조절·신중)', transcendence: '초월(감상·희망)'
+  };
+  const riasecShort = {
+    R: '현장형', I: '탐구형', A: '예술형', S: '사회형', E: '진취형', C: '관습형'
+  };
+
+  const sortedVia = Object.entries(via).sort((a, b) => b[1] - a[1]);
+  const topStrengthName = viaShort[sortedVia[0][0]].split('(')[0];
+  const sortedRiasec = Object.entries(riasec).sort((a, b) => b[1] - a[1]);
+  const topR1 = sortedRiasec[0][0];
+  const topR2 = sortedRiasec[1][0];
+  const hollandReadable = `${riasecShort[topR1]} · ${riasecShort[topR2]}`;
+
+  const avgBias = (validity.IM + validity.SDE) / 2;
+  let validityGrade = '높음 (노필터 직구)';
+  if (avgBias >= 70) validityGrade = '주의 (모범생 모드)';
+  else if (avgBias >= 50) validityGrade = '보통 (살짝 눈치)';
+
+  document.getElementById('resultModeBadge').textContent = isShared ? '공유된 결과지' : (isDemo ? '샘플 데모 리포트' : '80문항 분석 완료');
+  document.getElementById('resultMbtiBadge').textContent = mbtiKnown ? `내가 알던 MBTI: ${mbti.join('')}` : 'MBTI 미입력';
+  document.getElementById('metricInferredMbti').textContent = inferred;
+  document.getElementById('metricTopStrength').textContent = topStrengthName;
+  document.getElementById('metricHollandCode').textContent = hollandReadable;
+  document.getElementById('metricValidityGrade').textContent = validityGrade;
+
+  const userMbtiStr = mbtiKnown ? mbti.join('') : '';
+  if (mbtiKnown && userMbtiStr !== inferred) {
+    document.getElementById('resultHeadline').textContent =
+      `남들 앞에선 '${userMbtiStr}' 코스프레 중이지만, 현관문 닫히면 본캐 '${inferred}'가 튀어나옵니다.`;
+    document.getElementById('resultSubSummary').textContent =
+      `평소 알고 있던 모습과 달리 실제 일상 행동에서는 ${big5.E < 50 ? '모임 끝나고 집 가는 길에 0.1초 만에 배터리 0% 되는 내향 엔진' : '심심하면 먼저 톡방에 불 지피는 외향 엔진'}이 돌아가고 있어요. 여기에 ${big5.N >= 65 ? `남들 표정까지 다 스캔하는 감정 레이더(${big5.N}점)` : `웬만해선 안 흔들리는 강철 멘탈(${big5.N}점)`}과 '${topStrengthName}' 강점까지 장착한 입체적인 캐릭터입니다.`;
+  } else {
+    document.getElementById('resultHeadline').textContent =
+      `당신은 '${topStrengthName}' 강점으로 빛나는 '${riasecShort[topR1]}·${riasecShort[topR2]}' 본캐입니다.`;
+    document.getElementById('resultSubSummary').textContent =
+      `스스로 알고 있던 MBTI(${inferred})와 실제 행동이 꽤 똑같네요. 하지만 MBTI 4글자엔 안 잡히는 정서 민감성(${big5.N}점)과 응답 솔직도(${validityGrade})까지 까보면, 남몰래 혼자 이불 킥하던 포인트와 유독 꽂히는 활동이 훨씬 적나라하게 보입니다.`;
+  }
+
+  renderGapAnalysis(big5);
+  renderValidity(validity);
+  renderBig5(big5, inferred);
+  renderVia(via, viaShort, big5);
+  renderRiasec(riasec, riasecShort, sortedRiasec);
+  renderLovePage(big5, via, inferred, sortedVia, viaShort);
+  renderCareerPage(big5, via, riasec, sortedVia, sortedRiasec, viaShort, riasecShort);
+  renderLifestylePage(big5, riasec, sortedRiasec, riasecShort);
+
+  switchDomainTab('big5', false);
+  switchResultPage('summary');
+  showView('result');
+}
+
+function renderGapAnalysis(big5) {
+  const section = document.getElementById('mbtiGapSection');
+  if (!state.mbtiKnown) {
+    section.classList.add('hidden');
+    return;
+  }
+  section.classList.remove('hidden');
+
+  const expected = [
+    state.mbti[0] === 'E' ? 78 : 22,
+    state.mbti[1] === 'N' ? 78 : 22,
+    state.mbti[2] === 'F' ? 78 : 22,
+    state.mbti[3] === 'J' ? 78 : 22
+  ];
+  const actual = [big5.E, big5.O, big5.A, big5.C];
+  const labels = ['외향성 (E↔I)', '개방성 (N↔S)', '우호성 (F↔T)', '성실성 (J↔P)'];
+
+  const barValuePlugin = {
+    id: 'barValueLabels',
+    afterDatasetsDraw(chart) {
+      const { ctx } = chart;
+      ctx.save();
+      ctx.font = '700 12px Inter, "Noto Sans KR", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'bottom';
+      chart.data.datasets.forEach((dataset, dsIdx) => {
+        const meta = chart.getDatasetMeta(dsIdx);
+        meta.data.forEach((bar, i) => {
+          const val = dataset.data[i];
+          ctx.fillStyle = dsIdx === 0 ? '#3730A3' : '#115E59';
+          ctx.fillText(`${val}`, bar.x, bar.y - 5);
+        });
+      });
+      ctx.restore();
+    }
+  };
+
+  if (state.charts.gap) state.charts.gap.destroy();
+  const ctx = document.getElementById('gapChart').getContext('2d');
+  state.charts.gap = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: labels,
+      datasets: [
+        {
+          label: `기존 MBTI 기대 (${state.mbti.join('')})`,
+          data: expected,
+          backgroundColor: '#4338CA',
+          borderRadius: 8,
+          barPercentage: 0.62,
+          categoryPercentage: 0.68
+        },
+        {
+          label: '실제 80문항 측정',
+          data: actual,
+          backgroundColor: '#0F766E',
+          borderRadius: 8,
+          barPercentage: 0.62,
+          categoryPercentage: 0.68
+        }
+      ]
+    },
+    plugins: [barValuePlugin],
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      layout: { padding: { top: 20 } },
+      scales: {
+        y: {
+          min: 0,
+          max: 105,
+          ticks: { stepSize: 25, font: { size: 12 }, color: '#64748B' },
+          grid: { color: '#E2E8F0' }
+        },
+        x: {
+          ticks: { font: { size: 13, weight: '700' }, color: '#0F172A' },
+          grid: { display: false }
+        }
+      },
+      plugins: {
+        legend: {
+          position: 'top',
+          labels: { font: { size: 12, weight: '600' }, usePointStyle: true, pointStyle: 'circle', padding: 16 }
+        }
+      }
+    }
+  });
+
+  const container = document.getElementById('gapCardsContainer');
+  const explanations = [
+    {
+      title: '에너지 방향 (E ↔ I)',
+      expVal: expected[0],
+      actVal: actual[0],
+      expLetter: state.mbti[0],
+      actLetter: actual[0] >= 50 ? 'E' : 'I',
+      getMsg: (d, a) => {
+        if (Math.abs(d) < 20) return `기존 MBTI(${state.mbti[0]})랑 실제 외향성(${a}점)이 딱 맞아요. 내 배터리가 언제 닳고 언제 차는지 이미 정확히 아시네요.`;
+        if (state.mbti[0] === 'E' && a < 50) return `밖에서는 "어~ 안녕하세요!" 텐션 올리며 분위기 띄우다가, 집 현관문 도어락 '띠리릭' 소리 듣자마자 영혼이 로그아웃되는 타입! 사회성 만렙 가면 E일 뿐, 본캐는 혼자 누워있어야 사는 I입니다.`;
+        return `평소 조용한 I인 줄 알았는데 실제 외향성은 ${a}점이네요. 낯가림 버튼만 풀리면 은근히 수다 본능이 살아나는 '숨은 수다쟁이'입니다.`;
+      }
+    },
+    {
+      title: '생각 방식 (N ↔ S)',
+      expVal: expected[1],
+      actVal: actual[1],
+      expLetter: state.mbti[1],
+      actLetter: actual[1] >= 50 ? 'N' : 'S',
+      getMsg: (d, a) => {
+        if (Math.abs(d) < 20) return `기존 MBTI(${state.mbti[1]})와 실제 개방성(${a}점)이 일치합니다. 머리가 굴러가는 방향을 잘 알고 계시네요.`;
+        if (state.mbti[1] === 'N' && a < 50) return `망상 좋아하는 N인 줄 알았더니 실제 개방성은 ${a}점! 막상 선택할 땐 "그래서 가성비가 어떻다고?" 따지는 현실파네요.`;
+        return `현실적인 S인 줄 알았지만 실제 개방성은 ${a}점이나 됩니다. 겉으론 덤덤해도 속으론 엉뚱한 상상을 꽤 자주 하시죠?`;
+      }
+    },
+    {
+      title: '관계 태도 (F ↔ T)',
+      expVal: expected[2],
+      actVal: actual[2],
+      expLetter: state.mbti[2],
+      actLetter: actual[2] >= 50 ? 'F' : 'T',
+      getMsg: (d, a) => {
+        if (Math.abs(d) < 20) return `기존 MBTI(${state.mbti[2]})와 실제 우호성(${a}점)이 일치합니다.`;
+        if (state.mbti[2] === 'F' && a < 55) return `다정한 F로 알려져 있지만 실제 우호성은 ${a}점! 진심으로 공감해서라기보다 '분위기 싸해지는 게 세상에서 제일 싫어서' 웃으며 참다 보니 배려 피로가 쌓이는 편이에요.`;
+        return `차가운 T라고 생각했지만 실제 우호성은 ${a}점입니다. 입으로는 팩트 폭격 날려도 속으로는 상대 기분 상할까 봐 은근히 신경 쓰는 츤데레 기질이 있네요.`;
+      }
+    },
+    {
+      title: '생활 패턴 (J ↔ P)',
+      expVal: expected[3],
+      actVal: actual[3],
+      expLetter: state.mbti[3],
+      actLetter: actual[3] >= 50 ? 'J' : 'P',
+      getMsg: (d, a) => {
+        if (Math.abs(d) < 20) return `기존 MBTI(${state.mbti[3]})와 실제 성실성(${a}점)이 일치합니다.`;
+        if (state.mbti[3] === 'J' && a < 50) return `계획표 짤 때만 세상에서 제일 부지런한 J! 형광펜 색깔별로 다 칠해놓고 정작 3일 뒤엔 "인생은 흐름이지" 하며 눕는 '불안 방어형 노력 J'일 확률이 높습니다.`;
+        return `자유로운 P라고 알고 있었지만 실제 성실성은 ${a}점! 책상은 좀 어질러져 있어도 내가 꽂힌 목표나 약속만큼은 기어코 마감 맞춰 해내는 반전 매력이 있습니다.`;
+      }
+    }
+  ];
+
+  container.innerHTML = explanations.map(ex => {
+    const diff = ex.expVal - ex.actVal;
+    const isFlipped = ex.expLetter !== ex.actLetter;
+    const isGap = Math.abs(diff) >= 20 || isFlipped;
+    const statusText = isFlipped
+      ? `${ex.expLetter} → ${ex.actLetter} 반전 (${Math.abs(diff)}점 차이)`
+      : (isGap ? `차이 ${Math.abs(diff)}점` : `${ex.expLetter} 유지 · 일치`);
+
+    return `
+      <div class="p-5 rounded-2xl border ${isGap ? 'border-amber-300 bg-amber-50/40' : 'border-slate-200 bg-slate-50/70'} space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-[15px] font-bold text-slate-900">${ex.title}</span>
+          <span class="text-xs font-bold px-2.5 py-1 rounded-full ${isGap ? 'bg-amber-100 text-amber-800' : 'bg-teal-100 text-teal-800'}">
+            ${statusText}
+          </span>
+        </div>
+
+        <div class="space-y-1.5 bg-white/80 rounded-xl p-3 border border-slate-200/70">
+          <div class="flex items-center gap-2 text-xs">
+            <span class="w-16 font-semibold text-indigo-800 shrink-0">기존 (${ex.expLetter})</span>
+            <div class="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full bg-indigo-600 rounded-full" style="width: ${ex.expVal}%"></div>
+            </div>
+            <span class="w-9 text-right font-mono font-bold text-indigo-800">${ex.expVal}</span>
+          </div>
+          <div class="flex items-center gap-2 text-xs">
+            <span class="w-16 font-semibold text-teal-800 shrink-0">실제 (${ex.actLetter})</span>
+            <div class="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full bg-teal-700 rounded-full" style="width: ${ex.actVal}%"></div>
+            </div>
+            <span class="w-9 text-right font-mono font-bold text-teal-800">${ex.actVal}</span>
+          </div>
+        </div>
+
+        <p class="text-sm text-slate-700 leading-[1.78]">${ex.getMsg(diff, ex.actVal)}</p>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderValidity(validity) {
+  document.getElementById('imScoreLabel').textContent = `${validity.IM}점`;
+  document.getElementById('imBar').style.width = `${validity.IM}%`;
+  document.getElementById('imDesc').textContent =
+    validity.IM >= 65
+      ? '검사지 풀면서도 은근히 "좋은 사람처럼 보여야지" 하는 착한 아이 콤플렉스가 작동했네요! 본심보다 살짝 포장된 점수일 수 있습니다.'
+      : '남 눈치 보며 가식 떨지 않고 "솔직히 나도 가끔 뒷담화하고 귀찮아하는데 뭐" 하며 쿨하게 본심을 까주셨습니다. 결과 신뢰도 아주 좋습니다!';
+
+  document.getElementById('sdeScoreLabel').textContent = `${validity.SDE}점`;
+  document.getElementById('sdeBar').style.width = `${validity.SDE}%`;
+  document.getElementById('sdeDesc').textContent =
+    validity.SDE >= 65
+      ? '"내 감은 100% 맞지" 하는 자기 확신이 꽤 강한 편입니다. 추진력은 좋지만 가끔 주변의 뼈 때리는 피드백이 귀에 잘 안 들어올 수 있어요.'
+      : '자기 객관화가 상당히 잘 되어 있습니다. "나도 가끔 흔들리고 실수하지 뭐" 하고 쿨하게 인정할 줄 아는 건강한 멘탈입니다.';
+}
+
+function renderBig5(big5, inferred) {
+  if (state.charts.big5) state.charts.big5.destroy();
+  const ctx = document.getElementById('big5Chart').getContext('2d');
+  state.charts.big5 = new Chart(ctx, {
+    type: 'radar',
+    data: {
+      labels: ['개방성(호기심)', '성실성(계획력)', '외향성(활력)', '우호성(공감)', '정서민감성(예민)'],
+      datasets: [{
+        label: '내 성격 점수',
+        data: [big5.O, big5.C, big5.E, big5.A, big5.N],
+        backgroundColor: 'rgba(15, 118, 110, 0.16)',
+        borderColor: '#0F766E',
+        pointBackgroundColor: '#0F766E',
+        borderWidth: 2
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: { r: { min: 0, max: 100, ticks: { stepSize: 25 } } },
+      plugins: { legend: { display: false } }
+    }
+  });
+
+  const highTrait = big5.O >= 65 ? '호기심 폭주 기관차' : (big5.C >= 65 ? '걸어 다니는 인간 알람' : (big5.A >= 65 ? '눈치 백단 평화주의자' : '마이웨이 팩트 수집가'));
+  const energyTrait = big5.E >= 55 ? '수다로 배터리를 충전하는' : '이불 속에서 영혼을 복구하는';
+  document.getElementById('big5OneLiner').textContent =
+    `"한 줄로 딱 정의하면, 당신은 ${energyTrait} '${highTrait}'입니다."`;
+
+  const userMbti = state.mbtiKnown ? state.mbti.join('') : '';
+  let mbtiReasonBlock = '';
+  if (state.mbtiKnown && userMbti !== inferred) {
+    let reasonText = `원래 알고 있던 <strong>${userMbti}</strong>랑 실제 측정된 <strong>${inferred}</strong>가 다르게 나온 이유, 딱 짚어드릴게요. `;
+    if (state.mbti[0] === 'E' && big5.E < 50) {
+      reasonText += `외향성 점수가 <strong>${big5.E}점</strong>인데도 E라고 믿었던 건, 모임에서 3초 이상 정적이 흐르면 못 견뎌서 "어 근데 요즘 뭐 보고 계세요?" 하고 오디오를 채우는 <strong>'사회성 만렙 스킬'</strong> 때문입니다. 남들은 "너 진짜 인싸다" 부러워하는데, 정작 집에 와선 톡 알림 다 꺼두고 유튜브 보며 멍때려야 사는 사람, 맞죠?`;
+    } else if (state.mbti[3] === 'J' && big5.C < 55) {
+      reasonText += `성실성이 <strong>${big5.C}점</strong>인데도 J라고 여겼던 건, 정리정돈을 사랑해서가 아니라 "안 적어두면 망할까 봐" 생존 본능으로 캘린더를 붙잡는 <strong>'쫄보형 J'</strong>이기 때문입니다.`;
+    } else {
+      reasonText += `MBTI는 "내가 이런 사람이었으면 좋겠다"는 로망이 20%쯤 섞여 나오기 쉽지만, 이번 80문항은 피곤할 때 무의식적으로 나오는 진짜 습관을 파고들었기 때문입니다.`;
+    }
+    mbtiReasonBlock = quoteBlock(`남들 앞의 '${userMbti}'와 혼자 있을 때의 '${inferred}', 왜 다를까?`, reasonText);
+  }
+
+  const sensitivityBlock = big5.N >= 65
+    ? quoteBlock(`새벽 2시, 천장 보고 누워 3년 전 말실수까지 4K 화질로 복습하는 감정 레이더(${big5.N}점)`,
+        `<p>정서 민감성이 <strong>${big5.N}점</strong>으로 꽤 높습니다. 단톡방에 'ㅎㅎ' 하나만 빠져도 "어라, 나 뭐 잘못했나?" 혼자 스릴러를 한 편 찍고, 남들은 이미 잊어버린 낮의 사소한 실수를 밤에 이불 킥하며 무한 재생하는 편이에요.</p><p><strong>근데 이건 멘탈이 약해서가 아니라, 남들보다 해상도가 4배 높은 감정 안테나를 달고 살아서 그렇습니다.</strong></p>`)
+    : quoteBlock(`웬만한 폭풍이 와도 "어쩔 수 없지 뭐" 하고 쿨하게 넘기는 강철 멘탈(${big5.N}점)`,
+        `<p>정서 민감성이 <strong>${big5.N}점</strong>으로 아주 안정적입니다. 계획이 꼬여도 잠깐 짜증 내고 <strong>10분 뒤엔 맛있는 거 먹으러 가는 회복력</strong>을 가졌어요.</p><p>덕분에 주변 친구들이 멘탈 나갔을 때 가장 먼저 찾는 든든한 대나무숲 역할을 자주 하실 거예요.</p>`);
+
+  const socialSceneBlock = quoteBlock('금요일 밤부터 일요일 저녁까지, 당신의 현실 타임라인',
+    `${big5.E < 50
+      ? `금요일 밤에 신나게 놀고 나서도, 토요일 낮에는 무조건 '나만의 동굴 타임'이 필요합니다. 토요일에 또 약속이 잡혀 있으면 나가기 1시간 전부터 "아 집 가고 싶다..."를 속으로 외치죠.`
+      : `주말에 아무 약속 없이 집에만 있으면 오후 2시쯤부터 슬슬 현타가 와서 아무나 불러내 카페라도 가야 직성이 풀립니다.`} 게다가 개방성(<strong>${big5.O}점</strong>)이 ${big5.O >= 65 ? `높아서, 유튜브에 5분짜리 요약 영상 보러 들어갔다가 2시간 뒤에 '심해어의 생태' 다큐를 진지하게 보고 있곤 합니다.` : `안정적이라, 이상한 신메뉴 도전했다가 실패하느니 내가 아는 찐맛집에서 실패 없는 메뉴 시키는 걸 훨씬 사랑합니다.`}`);
+
+  document.getElementById('big5Narrative').innerHTML = mbtiReasonBlock + sensitivityBlock + socialSceneBlock;
+
+  const details = [
+    { name: '개방성 (호기심 · 딴생각 지수)', score: big5.O, body: big5.O >= 65 ? `당장 밥 먹여주는 거 아니어도 궁금한 게 생기면 위키백과와 유튜브를 1시간씩 정독합니다. 똑같은 일상이 3일만 계속되면 지루해서 새 자극을 찾아 나섭니다.` : `추상적인 말장난보다 "그래서 결론이 뭐고 어떻게 쓰는데?"가 제일 중요합니다. 검증된 루틴 안에서 실수 없이 쌓아 올리는 현실 감각이 뛰어납니다.` },
+    { name: '성실성 (계획력 · 벼락치기 지수)', score: big5.C, body: big5.C >= 65 ? `약속 시간 10분 전 도착, 투두리스트 지우는 맛으로 사는 타입입니다. 믿음직하지만 남이 내 일정 망가뜨리면 속으로 천불이 납니다.` : `계획표는 1월 1일에만 예쁘게 쓰는 용도! 마감 전날 밤 아드레날린이 폭발할 때 3일 치를 3시간 만에 끝내는 기적을 자주 보여줍니다.` },
+    { name: '외향성 (사람 배터리 잔량)', score: big5.E, body: big5.E >= 60 ? `사람 만나서 떠들다 보면 오히려 피곤이 풀립니다. 숨 막히게 조용한 독서실보다 적당히 웅성거리는 카페에서 집중이 더 잘 됩니다.` : `모임에서 잘 웃고 말도 잘하지만 그건 '프로 사회인 모드'일 뿐, 집에 돌아와 혼자 멍때리는 시간이 있어야 다음 날 다시 인간으로 작동합니다.` },
+    { name: '우호성 (거절 못 함 · 평화 지수)', score: big5.A, body: big5.A >= 60 ? `거절 한 번 하려면 마음속으로 죄송합니다를 10번쯤 외쳐야 입이 떨어집니다. 착하다는 소린 많이 듣는데 가끔 "왜 나만 호구 같지?" 현타가 옵니다.` : `영혼 없는 맞장구를 싫어합니다. 가식이 없어서 친해지면 정말 믿을 수 있지만, 초면인 사람한텐 살짝 세 보일 수 있어요.` },
+    { name: '정서적 민감성 (이불 킥 · 눈치 레이더)', score: big5.N, body: big5.N >= 65 ? `상대방 눈썹 1mm만 꿈틀거려도 "방금 내 말 기분 나빴나?" 감지하는 초고성능 센서 탑재! 센스 있다는 말은 듣지만 혼자 사서 걱정하느라 에너지 소비가 큽니다.` : `웬만한 일엔 눈 하나 깜짝 안 하는 평온함의 소유자입니다. 다만 예민한 친구의 고민을 너무 가볍게 넘기지 않도록 한 번 더 귀 기울여 주면 좋습니다.` }
+  ];
+
+  document.getElementById('big5Details').innerHTML = details.map(d => {
+    const { barColor, badgeColor } = scoreBarHtml(d.score, 'teal');
+    return `
+    <div class="p-5 rounded-xl border border-slate-200 bg-slate-50/60 space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-sm sm:text-base font-bold text-slate-900">${d.name}</span>
+        <span class="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full ${badgeColor}">${d.score}점</span>
+      </div>
+      <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden"><div class="h-full ${barColor} rounded-full" style="width: ${d.score}%"></div></div>
+      <p class="text-sm text-slate-600 leading-[1.75]">${d.body}</p>
+    </div>`;
+  }).join('');
+}
+
+function renderVia(via, viaShort, big5) {
+  const sorted = Object.entries(via).sort((a, b) => b[1] - a[1]);
+
+  const viaBarLabelPlugin = {
+    id: 'viaBarLabels',
+    afterDatasetsDraw(chart) {
+      const { ctx } = chart;
+      ctx.save();
+      ctx.font = '700 12px Inter, "Noto Sans KR", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      const meta = chart.getDatasetMeta(0);
+      meta.data.forEach((bar, i) => {
+        const val = chart.data.datasets[0].data[i];
+        ctx.fillStyle = i < 2 ? '#115E59' : '#475569';
+        ctx.fillText(`${val}점`, bar.x + 8, bar.y);
+      });
+      ctx.restore();
+    }
+  };
+
+  if (state.charts.via) state.charts.via.destroy();
+  const ctx = document.getElementById('viaChart').getContext('2d');
+  state.charts.via = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: sorted.map(([k], i) => `${i + 1}위 · ${viaShort[k].split('(')[0]}`),
+      datasets: [{
+        label: '강점 점수',
+        data: sorted.map(([, val]) => val),
+        backgroundColor: sorted.map((_, i) => i === 0 ? '#0F766E' : (i === 1 ? '#14B8A6' : '#CBD5E1')),
+        borderRadius: 8,
+        barPercentage: 0.62
+      }]
+    },
+    plugins: [viaBarLabelPlugin],
+    options: {
+      indexAxis: 'y',
+      responsive: true,
+      maintainAspectRatio: false,
+      layout: { padding: { right: 44 } },
+      scales: {
+        x: { min: 0, max: 100, ticks: { stepSize: 25, font: { size: 12 }, color: '#64748B' }, grid: { color: '#E2E8F0' } },
+        y: { ticks: { font: { size: 13, weight: '700' }, color: '#0F172A' }, grid: { display: false } }
+      },
+      plugins: { legend: { display: false } }
+    }
+  });
+  const [top1K, top1V] = sorted[0];
+  const [top2K, top2V] = sorted[1];
+  const [lowK, lowV] = sorted[5];
+  const top1Name = viaShort[top1K].split('(')[0];
+  const top2Name = viaShort[top2K].split('(')[0];
+  const lowName = viaShort[lowK].split('(')[0];
+
+  document.getElementById('viaOneLiner').textContent =
+    `"약점 고치려다 인생 노잼 옵니다. 당신의 핵심 강점 '${top1Name}(${top1V}점)'이랑 '${top2Name}(${top2V}점)'만 갈고닦으세요!"`;
+
+  const actionTips = {
+    wisdom: `유튜브나 책 보다가 "오 이거 신기한데?" 싶은 주제가 걸리면 메모장에 내 방식대로 3줄 요약해 보세요. 이 잡학다식 메모들이 모여서 나만의 콘텐츠가 될 때 짜릿한 쾌감을 느낍니다.`,
+    courage: `평소 "해볼까? 아 근데 창피한데..." 하고 미뤄둔 소소한 도전을 딱 이번 주에 하나만 질러보세요. 일단 저지르고 나면 심장이 뛰며 살아있음을 느낍니다.`,
+    humanity: `진짜 아끼는 친구나 가족 1명에게 "문득 네 생각나서 커피 한 잔 보내~" 하며 작은 마음을 전해보세요. 상대가 기뻐할 때 덩달아 내 마음까지 몽글몽글 채워집니다.`,
+    justice: `여행 계획이나 스터디에서 다들 눈치만 보며 흐지부지될 때, 슬쩍 나서서 "자, 우리 공평하게 이렇게 나누자!" 하고 룰을 정리해 보세요.`,
+    temperance: `주변 친구들이 흥분해서 당장 큰일 날 것처럼 굴 때, 옆에서 "잠깐만, 일단 내일 다시 생각해 보자" 하며 브레이크를 걸어주는 역할을 해보세요.`,
+    transcendence: `일부러 노을 예쁜 시간 맞춰 산책하거나 좋아하는 전시·음악 플레이리스트를 감상하는 시간을 사치스럽게 가져보세요. 지친 멘탈이 10분 만에 복구됩니다.`
+  };
+
+  const narrative =
+    quoteBlock('억지로 약점 고치려고 발버둥 칠수록, 행복은 멀어지고 방전만 빨라집니다',
+      `가장 낮게 나온 <strong>${lowName}(${lowV}점)</strong> 보면서 "아 나 이거 고쳐야 하나?" 싶으셨죠? <strong>절대 그러지 마세요!</strong> 부족한 약점을 억지로 평균으로 끌어올리려 할수록 기력이 소진되고 불행해집니다. 물고기가 나무 타기 연습하면 스트레스만 받듯, 이미 내 손에 들려 있는 <strong>상위 강점(${top1Name} ${top1V}점 · ${top2Name} ${top2V}점)</strong>을 신나게 써먹어야 행복해집니다.`) +
+    quoteBlock('추천하는 강점 활용 방안 (이번 주부터 바로 써먹는 행복 루틴)',
+      `<div class="space-y-2.5 mt-1"><p><strong>1순위 '${top1Name}(${top1V}점)' 쓰기:</strong> ${actionTips[top1K]}</p><p><strong>2순위 '${top2Name}(${top2V}점)' 섞기:</strong> ${actionTips[top2K]}</p></div>`);
+
+  document.getElementById('viaNarrative').innerHTML = narrative;
+
+  const viaExplain = {
+    wisdom: '궁금한 걸 못 참고 원리까지 파고들어 내 생각으로 정리하는 에너지! 쓸데없는 잡학지식이 많아 대화가 재밌습니다.',
+    courage: '눈치 보며 쭈뼛거리기보다 "에라 모르겠다, 일단 가보자!" 하고 직진하는 깡과 진정성입니다.',
+    humanity: '타인의 감정에 1초 만에 주파수를 맞추고 따뜻한 말 한마디를 건네는 인간 난로 같은 힘입니다.',
+    justice: '반칙이나 불공평한 꼴을 못 보고 모두가 납득할 수 있는 깔끔한 룰을 만들어내는 총무·리더 기질입니다.',
+    temperance: '감정 폭발하기 1초 전에 스스로 스톱 버튼을 누를 줄 아는 어른스러운 브레이크 능력입니다.',
+    transcendence: '길 가다 예쁜 하늘만 봐도 사진 찍고, 힘든 날에도 유머 코드 하나쯤은 챙겨 웃을 줄 아는 낭만 에너지입니다.'
+  };
+
+  document.getElementById('viaDetails').innerHTML = sorted.map(([k, val], idx) => {
+    const { barColor, badgeColor } = scoreBarHtml(val, 'teal');
+    return `
+    <div class="p-5 rounded-xl border ${idx < 2 ? 'border-teal-300 bg-teal-50/40' : 'border-slate-200 bg-slate-50/60'} space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-sm sm:text-base font-bold text-slate-900">${idx + 1}위 · ${viaShort[k]}</span>
+        <span class="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full ${badgeColor}">${val}점</span>
+      </div>
+      <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden"><div class="h-full ${barColor} rounded-full" style="width: ${val}%"></div></div>
+      <p class="text-sm text-slate-600 leading-[1.75]">${viaExplain[k]} ${idx >= 4 ? ' (※ 낮다고 기죽지 마세요! 이건 안 쓰고 1순위 강점으로 덮어버리면 됩니다.)' : ''}</p>
+    </div>`;
+  }).join('');
+}
+
+function renderRiasec(riasec, riasecShort, sortedRiasec) {
+  if (state.charts.riasec) state.charts.riasec.destroy();
+  const keys = ['R', 'I', 'A', 'S', 'E', 'C'];
+  const ctx = document.getElementById('riasecChart').getContext('2d');
+  state.charts.riasec = new Chart(ctx, {
+    type: 'radar',
+    data: {
+      labels: keys.map(k => `${riasecShort[k]}(${k})`),
+      datasets: [{ label: '흥미 적성 점수', data: keys.map(k => riasec[k]), backgroundColor: 'rgba(67, 56, 202, 0.16)', borderColor: '#4338CA', pointBackgroundColor: '#4338CA', borderWidth: 2 }]
+    },
+    options: { responsive: true, maintainAspectRatio: false, scales: { r: { min: 0, max: 100, ticks: { stepSize: 25 } } }, plugins: { legend: { display: false } } }
+  });
+
+  const [r1, v1] = sortedRiasec[0];
+  const [r2, v2] = sortedRiasec[1];
+  const [r3, v3] = sortedRiasec[2];
+  const [lowK, lowV] = sortedRiasec[5];
+
+  document.getElementById('riasecOneLiner').textContent =
+    `"당신은 '${riasecShort[r1]}(${v1}점)'으로 꽂혀서 '${riasecShort[r2]}(${v2}점)' 감성으로 풀어낼 때 영혼이 춤추는 타입입니다."`;
+
+  const sceneMap = {
+    I: '단순 복붙 알바 1시간 하면 영혼이 가출하는 스타일! 대신 수수께끼 풀듯 데이터와 원리를 파고들 땐 밥 먹는 것도 잊고 몰입합니다.',
+    A: '뻔한 템플릿 따라 하라고 하면 손가락이 굳지만, 백지를 주고 "네 멋대로 꾸며봐" 해야 눈이 반짝 뜨이는 창작자 기질이에요.',
+    S: '혼자 모니터만 보며 점수 싸움하는 곳에선 금방 시들해지지만, 누군가에게 쉽게 설명해 줘서 "와 이해됐어요!" 소리 들으면 하루가 날아갑니다.',
+    E: '다들 눈치만 보는 모임에서 "자, 일단 이렇게 가죠!" 판을 짜서 목표를 달성할 때 도파민이 폭발합니다.',
+    R: '말만 길게 끄는 회의보다 직접 손으로 만지고 몸을 움직여 눈앞에 결과물이 뚝딱 나올 때 제일 신납니다.',
+    C: '기준이 매일 바뀌는 주먹구구식 환경에선 스트레스 받지만, 숫자와 일정이 칼각으로 딱딱 맞춰질 때 묘한 카타르시스를 느낍니다.'
+  };
+
+  const narrative =
+    quoteBlock('단순 알바 1시간에 영혼 가출하는 이유, 적성에 다 나옵니다',
+      `가장 높게 나온 <strong>${riasecShort[r1]}(${v1}점)</strong>과 <strong>${riasecShort[r2]}(${v2}점)</strong>, 그리고 <strong>${riasecShort[r3]}(${v3}점)</strong>의 조합을 보면 몰입 스위치가 딱 보입니다. ${sceneMap[r1]}`) +
+    quoteBlock(`주의! '${riasecShort[lowK]}(${lowV}점)' 환경에 들어가면 내가 게으른 줄 착각합니다`,
+      `적성 점수가 가장 낮은 <strong>${riasecShort[lowK]}(${lowV}점)</strong> 위주의 일을 하면 뇌가 거부 반응을 일으켜 의욕이 0이 됩니다. 남들 다 잘 버티는데 나만 축 처진다면 내가 의지박약인 게 아니라 <strong>그냥 물고기가 사막에 떨어졌을 뿐</strong>입니다.`);
+
+  document.getElementById('riasecNarrative').innerHTML = narrative;
+
+  const descs = {
+    R: '말보다 행동! 직접 손으로 만지고 몸을 움직여 눈에 보이는 실물을 뚝딱 만들어낼 때 재미를 느낍니다.',
+    I: '"근데 왜 이게 이렇게 되는 거지?" 호기심 버튼이 눌리면 끝까지 파고드는 뇌섹 탐구러입니다.',
+    A: '뻔한 틀은 사절! 나만의 미적 감각, 글·디자인·아이디어로 개성을 뿜어낼 때 살아있음을 느낍니다.',
+    S: '혼자 잘 먹고 잘사는 것보다 누군가를 돕고 가르치며 함께 웃을 때 에너지가 솟는 따뜻한 조력자입니다.',
+    E: '판 깔고 사람 모으고 설득해서 목표를 이뤄내는 데 짜릿함을 느끼는 타고난 기획자·리더 기질입니다.',
+    C: '어질러진 정보와 숫자를 칼각으로 정리해 오류 0%로 만들어낼 때 마음의 평화가 찾아오는 디테일 장인입니다.'
+  };
+
+  document.getElementById('riasecDetails').innerHTML = sortedRiasec.map(([k, val], idx) => {
+    const { barColor, badgeColor } = scoreBarHtml(val, 'indigo');
+    return `
+    <div class="p-5 rounded-xl border ${idx < 3 ? 'border-indigo-200 bg-indigo-50/40' : 'border-slate-200 bg-slate-50/60'} space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-sm sm:text-base font-bold text-slate-900">${idx + 1}순위 · ${riasecShort[k]} (${k})</span>
+        <span class="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full ${badgeColor}">${val}점</span>
+      </div>
+      <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden"><div class="h-full ${barColor} rounded-full" style="width: ${val}%"></div></div>
+      <p class="text-sm text-slate-600 leading-[1.75]">${descs[k]}</p>
+    </div>`;
+  }).join('');
+}
+
+// Tab switching inside Page 2 (Single unified bottom Prev/Next flow)
+state.currentDomainTab = 'big5';
+const domainsPrevBtn = document.getElementById('domainsPrevBtn');
+const domainsNextBtn = document.getElementById('domainsNextBtn');
+
+function switchDomainTab(target, shouldScroll) {
+  state.currentDomainTab = target;
+  document.querySelectorAll('.domain-tab').forEach(t => {
+    const active = t.dataset.tab === target;
+    t.className = active
+      ? 'domain-tab py-3 px-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-teal-900 shadow-sm border border-teal-200 transition text-center'
+      : 'domain-tab py-3 px-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition text-center';
+    const sub = t.querySelector('span:first-child');
+    if (sub) {
+      sub.className = active
+        ? 'block text-[11px] font-semibold text-teal-700 mb-0.5'
+        : 'block text-[11px] font-medium text-slate-400 mb-0.5';
+    }
+  });
+  document.getElementById('tabPanelBig5').classList.toggle('hidden', target !== 'big5');
+  document.getElementById('tabPanelVia').classList.toggle('hidden', target !== 'via');
+  document.getElementById('tabPanelRiasec').classList.toggle('hidden', target !== 'riasec');
+
+  if (target === 'big5') {
+    domainsPrevBtn.textContent = '← 이전: 종합 · MBTI';
+    domainsNextBtn.textContent = '다음 영역 보기: 02 핵심 강점 →';
+    domainsNextBtn.className = 'px-6 py-3.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm shadow-sm transition';
+  } else if (target === 'via') {
+    domainsPrevBtn.textContent = '← 이전 영역: 01 기질 5축';
+    domainsNextBtn.textContent = '다음 영역 보기: 03 적성 코드 →';
+    domainsNextBtn.className = 'px-6 py-3.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white font-bold text-sm shadow-sm transition';
+  } else {
+    domainsPrevBtn.textContent = '← 이전 영역: 02 핵심 강점';
+    domainsNextBtn.textContent = '다음 결과 보기: 03 연애 & 인간관계 →';
+    domainsNextBtn.className = 'px-6 py-3.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow-sm transition';
+  }
+
+  if (shouldScroll) {
+    document.getElementById('secDomains').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
+document.querySelectorAll('.domain-tab').forEach(tab => tab.addEventListener('click', () => switchDomainTab(tab.dataset.tab, false)));
+
+domainsPrevBtn.addEventListener('click', () => {
+  if (state.currentDomainTab === 'big5') switchResultPage('summary');
+  else if (state.currentDomainTab === 'via') switchDomainTab('big5', true);
+  else switchDomainTab('via', true);
+});
+
+domainsNextBtn.addEventListener('click', () => {
+  if (state.currentDomainTab === 'big5') switchDomainTab('via', true);
+  else if (state.currentDomainTab === 'via') switchDomainTab('riasec', true);
+  else switchResultPage('love');
+});
+
+// =========================================================================
+// PAGE 3: LOVE & RELATIONSHIPS (RICH DEDICATED SECTION)
+// =========================================================================
+function renderLovePage(big5, via, inferred, sortedVia, viaShort) {
+  const topV1 = viaShort[sortedVia[0][0]].split('(')[0];
+  const userMbti = state.mbtiKnown ? state.mbti.join('') : inferred;
+
+  const loveTypeTitle = big5.A >= 60 && big5.N >= 60
+    ? '표정 1초 만에 기분 읽는 다정다감 섬세 연인 (속마음 꾹꾹 참기 주의!)'
+    : (big5.E >= 60 ? '표현도 리액션도 확실한 직진형 사랑꾼' : '은근히 깊은 내 사람 챙기기 장인, 쿨하지만 진심인 연인');
+
+  const somePhase = big5.N >= 65
+    ? `<p>좋아하는 사람이 생기면 <strong>카톡 답장 속도부터 'ㅎㅎ' 개수까지 분석하며</strong> 혼자 밤새 짝사랑 소설을 쓰기 쉽습니다. (정서 민감성 ${big5.N}점)</p><p>막상 만나서는 안 떨린 척, 여유로운 척 연기하지만 <strong>집에 와선 이불 뒤집어쓰고 "아까 그 말 왜 했지!" 복습하는</strong> 귀여운 반전이 있어요.</p>`
+    : `호감이 생기면 눈치 보며 빙빙 돌리기보다 자연스럽게 대화 거리를 만들고, 상대가 내 스타일이 맞는지 꽤 침착하게 지켜보는 편입니다.`;
+
+  const conflictPhase = big5.A >= 60
+    ? `<p>서운한 일이 생겨도 "분위기 싸해지겠지? 내가 참지 뭐" 하고 <strong>10번 중 8번은 웃으며 넘깁니다.</strong> (우호성 ${big5.A}점)</p><p>문제는 참던 게 임계점을 넘는 날 갑자기 마음이 식어버릴 수 있다는 것! <strong>큰 싸움 되기 전에 "나 아까 그 말에 10% 정도 삐졌어" 하고 가볍게 바로 말하면</strong> 연애 만족도가 2배는 올라갑니다.</p>`
+    : `불만이 쌓이면 돌려 말하기보다 핵심을 짚고 대화로 풀길 원합니다. 상대가 감정적으로 회피하면 오히려 더 답답함을 느끼니, 팩트를 말하기 전에 "네 마음도 이해해" 한 마디만 먼저 깔아주세요.`;
+
+  const matchGood = big5.N >= 65
+    ? `감정 기복이 적고, "그럴 수 있지 뭐~" 하며 내 걱정을 가볍게 웃어넘겨 주는 <strong>안정적이고 듬직한 사람</strong>과 찰떡입니다. 내 예민한 레이더를 다정하게 꺼주는 사람이 최고예요.`
+    : `대화가 잘 통하고 서로의 <strong>개인 시간과 취미를 존중해 주는 독립적인 사람</strong>과 오래갑니다. 내 강점인 '${topV1}'의 매력을 알아봐 주고 같이 놀 수 있는 상대가 좋아요.`;
+
+  const matchAvoid = big5.A >= 60
+    ? `내 배려를 당연하게 여기거나, 말 안 해도 알아서 맞춰주길 바라는 이기적인 타입은 피하세요. 당신이 먼저 지쳐서 번아웃 옵니다.`
+    : `사소한 걸로 계속 감정 확인받으려 하거나, 논리 없이 삐져서 침묵 시위하는 타입과는 금방 에너지가 털립니다.`;
+
+  const relFriend = big5.E < 50
+    ? `수십 명 모이는 대형 술자리보다 1년에 두 번 봐도 어제 본 것처럼 편한 소수의 '찐친'과 3시간씩 수다 떠는 걸 사랑합니다. 주말 양일 다 약속 잡았다간 일요일 저녁에 울고 싶어지니 하루는 꼭 비워두세요.`
+    : `여기저기 발 넓고 모임 분위기 살리는 인간 비타민! 먼저 번개 치고 사람 모으는 데 도사라서 주변에 늘 사람이 북적입니다.`;
+
+  const relPeer = (state.mbtiKnown && userMbti !== inferred)
+    ? `조별 과제나 팀플에서는 겉으로 ${userMbti}처럼 다 맞춰주고 총대를 메기도 하지만, 속으론 "제발 2시간짜리 잡담 회의 좀 줄이고 각자 맡은 거 카톡으로 공유하자"고 외치고 있을 확률 90%!`
+    : `팀이 어수선할 때 '${topV1}' 강점으로 핵심을 딱 짚어주며 묵묵히 제 몫을 해내서, 한 번 같이 해본 사람들이 꼭 다시 찾는 든든한 파트너입니다.`;
+
+  const relFamily = big5.N >= 65
+    ? `밖에서 남들 비위 맞추느라 착한 사람 배터리 다 쓰고 오다 보니, 정작 제일 편한 가족 앞에선 방전된 상태로 예민함이 툭 튀어나오기 쉽습니다. "나 오늘 기력 0%라 1시간만 방에서 충전하고 나올게" 미리 예고하면 집안 평화가 지켜집니다.`
+    : `가족 안에서도 감정에 크게 휘둘리지 않고 차분하게 대소사를 조율하는 든든한 기둥 역할을 하기 쉽습니다.`;
+
+  document.getElementById('loveReportBody').innerHTML = `
+    <div class="p-5 rounded-2xl bg-gradient-to-r from-rose-50 to-slate-50 border-l-4 border-rose-500">
+      <div class="text-xs font-bold text-rose-700 mb-1">나의 연애 본캐 한 줄 요약</div>
+      <div class="text-base sm:text-lg font-bold text-slate-900">"${loveTypeTitle}"</div>
+    </div>
+
+    ${quoteBlock('썸 탈 때 & 연애 초반: 내 머릿속에서 벌어지는 일', somePhase)}
+    ${quoteBlock('갈등이 생겼을 때: 연애 수명을 늘리는 결정적 한 끗', conflictPhase)}
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div class="p-5 rounded-xl bg-teal-50/50 border border-teal-200">
+        <div class="text-sm font-bold text-teal-900 mb-2">찰떡궁합 연애 상대</div>
+        <p class="narrative-body text-sm text-slate-700 leading-[1.78]">${matchGood}</p>
+      </div>
+      <div class="p-5 rounded-xl bg-rose-50/50 border border-rose-200">
+        <div class="text-sm font-bold text-rose-900 mb-2">만나면 기 빨리는 주의 유형</div>
+        <p class="narrative-body text-sm text-slate-700 leading-[1.78]">${matchAvoid}</p>
+      </div>
+    </div>
+
+    ${quoteBlock('연애할 때 나도 모르게 빠지는 무의식적 함정',
+      big5.A >= 60 && big5.N >= 60
+        ? `상대에게 맞추는 게 습관이다 보니, <strong>"내가 조금만 참으면 싸울 일 없지"</strong> 하며 서운한 걸 속으로 꾹꾹 적립해 두는 함정에 빠지기 쉽습니다. 상대는 아무것도 모른 채 행복해하다가, 어느 날 갑자기 당신의 마음속 포인트가 만료되는 순간 영문도 모르고 이별 통보를 받게 될 수 있어요. 가벼운 불만일 때 10%씩 바로 털어놓는 게 진짜 배려입니다.`
+        : (big5.N >= 65
+          ? `상대의 사소한 말투나 답장 텀에 <strong>"혹시 마음이 식었나?"</strong> 하고 혼자 최악의 시나리오를 먼저 써 내려가는 함정이 있습니다. 확인되지 않은 상상으로 먼저 서운해하거나 테스트하려 들지 말고, 궁금할 땐 담백하게 직접 물어보는 연습이 필요합니다.`
+          : `감정이 불편해지면 문제를 직면하기보다 <strong>"괜찮아, 나 혼자 정리할게"</strong> 하며 갑자기 마음의 문을 닫고 쿨한 척 선을 긋는 함정이 있을 수 있어요. 상대에겐 차가운 벽처럼 느껴질 수 있으니, 혼자 생각할 시간이 필요할 땐 "잠깐만 정리하고 얘기하자"고 한마디만 남겨주세요.`))}
+
+    <div class="pt-4 border-t border-slate-200 space-y-3">
+      <h4 class="text-sm font-bold text-slate-900">연애 밖의 관계 지도 (친구 · 팀플 · 가족)</h4>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 border-t-4 border-t-teal-600">
+          <div class="text-sm font-bold text-slate-900 mb-1.5">친구 관계</div>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${relFriend}</p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 border-t-4 border-t-indigo-600">
+          <div class="text-sm font-bold text-slate-900 mb-1.5">동료 · 팀플</div>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${relPeer}</p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 border-t-4 border-t-amber-500">
+          <div class="text-sm font-bold text-slate-900 mb-1.5">가족 관계</div>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${relFamily}</p>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// =========================================================================
+// PAGE 4: CAREER & STUDY (RICH DEDICATED SECTION)
+// =========================================================================
+function renderCareerPage(big5, via, riasec, sortedVia, sortedRiasec, viaShort, riasecShort) {
+  const topV1 = viaShort[sortedVia[0][0]].split('(')[0];
+  const [r1, v1] = sortedRiasec[0];
+  const [r2, v2] = sortedRiasec[1];
+  const [lowK, lowV] = sortedRiasec[5];
+
+  const roleMap = {
+    R: '엔지니어링, 건축·공간 설계, 제품/하드웨어 제작, 체육·아웃도어, 현장 실습형 전문가',
+    I: '데이터/트렌드 분석, UX 리서치, 연구개발(R&D), 전략 기획, 콘텐츠 심층 에디터, 의학·과학 탐구',
+    A: '브랜드 디자인, 영상/글 콘텐츠 크리에이터, 스토리텔링 마케팅, 공간·패션 디렉팅, 예술 창작',
+    S: '심리 상담·코칭, 교육·강의, HR·조직문화, 커뮤니티 매니저, 의료·복지·멘토링',
+    E: '서비스 기획(PM/PO), 스타트업·사이드 프로젝트 창업, 마케팅·세일즈 리드, 이벤트·비즈니스 기획',
+    C: '재무·회계, 데이터/운영 관리(Ops), 품질 검증(QA), 프로젝트 일정·시스템 아키텍트'
+  };
+
+  const studyStyle = big5.C < 55
+    ? `<p>성실성(${big5.C}점)이 유연한 편이라 1년 치 거창한 스터디 플래너를 예쁘게 꾸며봐야 3일 만에 현타가 옵니다.</p><p>대신 <strong>'오늘 당장 끝낼 딱 2가지'만 포스트잇에 적고</strong>, 적당한 카페 백색소음 속에서 <strong>25분 짧고 굵게 몰입</strong>하는 게 효율이 3배 높습니다.</p>`
+    : `성실성(${big5.C}점)이 탄탄해 목표가 정해지면 체크리스트를 하나씩 지우며 장기 레이스도 안정적으로 완주합니다. 다만 완벽주의 때문에 시작 자체가 늦어질 때만 '일단 60%짜리 초안부터 만들기'를 기억하세요.`;
+
+  const collabStyle = big5.E < 50
+    ? `회의실에서 실시간 아이디어 배틀하는 것보다, 각자 자료 조사하고 생각 정리해서 문서나 톡으로 주고받는 비동기 협업에서 훨씬 날카로운 아이디어를 냅니다. 팀에서 <strong>'깊이 있는 해결사'</strong> 포지션이 찰떡이에요.`
+    : `사람들과 브레인스토밍하면서 말이 꼬리에 꼬리를 물 때 아이디어가 터집니다. 팀에서 <strong>'분위기 메이커 겸 추진 엔진'</strong>을 맡을 때 실력이 가장 빛납니다.`;
+
+  document.getElementById('careerReportBody').innerHTML = `
+    <div class="p-5 rounded-2xl bg-gradient-to-r from-indigo-50 to-slate-50 border-l-4 border-indigo-600">
+      <div class="text-xs font-bold text-indigo-800 mb-1">진로 · 적성 핵심 조합</div>
+      <div class="text-base sm:text-lg font-bold text-slate-900">
+        "${riasecShort[r1]}(${v1}점) × ${riasecShort[r2]}(${v2}점) 적성에 '${topV1}' 강점이 얹어진 인재"
+      </div>
+    </div>
+
+    ${quoteBlock('내가 빛나는 일 vs 3일 만에 그만두고 싶어지는 일',
+      `당신은 <strong>${riasecShort[r1]}</strong>의 시선으로 문제를 바라보고 <strong>${riasecShort[r2]}</strong> 방식으로 결과물을 낼 때 시간 가는 줄 모릅니다. 반대로 적성 점수가 가장 낮았던 <strong>${riasecShort[lowK]}(${lowV}점)</strong> 위주의 일(예: 흥미도 없는데 매일 똑같은 루틴만 반복하거나 의미 없이 눈치만 보는 환경)에 들어가면 3일 만에 "이게 내 길이 맞나?" 진지하게 퇴사나 전과를 고민하게 됩니다.`)}
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div class="p-5 rounded-xl bg-indigo-50/50 border border-indigo-200">
+        <div class="text-sm font-bold text-indigo-900 mb-2">1순위 추천 진로·활동 분야 (${riasecShort[r1]})</div>
+        <p class="text-sm text-slate-700 leading-[1.78]">${roleMap[r1]}</p>
+      </div>
+      <div class="p-5 rounded-xl bg-teal-50/50 border border-teal-200">
+        <div class="text-sm font-bold text-teal-900 mb-2">시너지를 내는 2순위 분야 (${riasecShort[r2]})</div>
+        <p class="text-sm text-slate-700 leading-[1.78]">${roleMap[r2]}</p>
+      </div>
+    </div>
+
+    ${quoteBlock('나에게 딱 맞는 공부 & 업무 몰입 핵심 강점', studyStyle)}
+    ${quoteBlock('팀에서 내가 맡아야 빛나는 포지션', collabStyle)}
+    ${quoteBlock('슬럼프가 왔을 때 다시 일어나는 나만의 복구 전략',
+      big5.C < 55
+        ? `무기력이 찾아왔을 때 <strong>"나 왜 이렇게 의지가 약하지?"</strong> 하며 자책하고 거창한 계획표를 다시 짜면 100% 더 깊이 빠집니다. 당신의 슬럼프 탈출 버튼은 '의지력'이 아니라 <strong>환경 리셋</strong>이에요. 노트북 들고 낯선 카페로 자리를 옮기거나, 딱 <strong>10분만 타이머 켜고 제일 만만한 일 1개</strong>만 건드려 보세요. 시동만 걸리면 관성으로 다시 달립니다.`
+        : `평소 기준치가 높다 보니 한 번 리듬이 무너지면 "이번 판은 이미 망했어" 하고 아예 손을 놔버리는 <strong>완벽주의 마비</strong>가 슬럼프의 원인일 때가 많습니다. 이럴 땐 목표치를 평소의 <strong>50%로 낮춘 '최소 유지 모드'</strong>를 선언하고, 아주 작은 체크리스트 1개만 지워도 스스로에게 합격점을 주면서 감각을 되살리세요.`)}
+  `;
+}
+
+// =========================================================================
+// PAGE 5: LIFESTYLE & HOBBIES (FULL-WIDTH STACKED)
+// =========================================================================
+function renderLifestylePage(big5, riasec, sortedRiasec, riasecShort) {
+  const topR1 = sortedRiasec[0][0];
+  const topR2 = sortedRiasec[1][0];
+
+  const habitText =
+    `당신의 에너지 그래프(외향성 ${big5.E}점 · 정서 민감성 ${big5.N}점)를 보면, 멘탈이 제일 빨리 털리는 지점은 <strong>${big5.E < 50 ? '억지로 웃으며 텐션 올려야 하는 잦은 술자리·모임' : '아무 일도 없이 방에 혼자 갇혀 있는 심심함'}</strong>입니다. ` +
+    `${big5.N >= 65 ? '특히 밤 12시 넘어서 누우면 낮에 했던 별것도 아닌 말실수가 4K 화질로 떠오르기 쉬운데, 자기 전 10분만 메모장에 머릿속 걱정을 싹 토해내고 덮어두는 "생각 쓰레기통" 습관을 들이면 꿀잠 주무실 수 있어요.' : '멘탈 회복이 빠른 편이지만 바쁠수록 내 몸 피로를 늦게 알아채니, 일주일에 하루는 의식적으로 아무것도 안 하는 멍때리기 데이를 챙기세요.'}`;
+
+  const hobbyMap = {
+    R: '캠핑·러닝·목공·베이킹·기기 조립 등 손과 몸을 써서 뚝딱 결과물이 나오는 취미',
+    I: '추리물·다큐 정주행·심리/과학 팟캐스트·전략 보드게임·덕질 아카이빙',
+    A: '필름 카메라·드로잉·에세이 끄적이기·전시회 투어·나만의 플리 만들기',
+    S: '소규모 독서모임·유기견 봉사·팀 스포츠·블로그로 정보 나눠주기',
+    E: '소소한 사이드 프로젝트·플리마켓 구경 및 기획·토론 모임·네트워킹',
+    C: '노션 인생 템플릿 꾸미기·가계부/기록 챌린지·1000피스 퍼즐'
+  };
+  const hobbiesText =
+    `남들 눈치 안 보고 순수하게 웃으면서 시간 순삭할 수 있는 최적의 취미는 <strong>${riasecShort[topR1]}</strong>과 <strong>${riasecShort[topR2]}</strong>이 만나는 지점에 있습니다. <strong>${hobbyMap[topR1]}</strong>에 <strong>${hobbyMap[topR2]}</strong> 느낌을 한 스푼 섞어서 시작해 보세요. 스펙 쌓기용 말고 진짜 나를 웃게 만드는 놀이터가 생길 겁니다.`;
+
+  document.getElementById('lifestyleReportBody').innerHTML = `
+    <div class="p-5 sm:p-6 rounded-2xl bg-slate-50 border border-slate-200 border-l-4 border-l-teal-700">
+      <div class="text-xs font-bold text-teal-800 mb-2">일상 습관 &amp; 배터리 관리</div>
+      <p class="narrative-body text-sm sm:text-[15.5px] text-slate-700 leading-[1.82]">${habitText}</p>
+    </div>
+    <div class="p-5 sm:p-6 rounded-2xl bg-slate-50 border border-slate-200 border-l-4 border-l-indigo-600">
+      <div class="text-xs font-bold text-indigo-800 mb-2">취향 저격 취미 &amp; 관심사</div>
+      <p class="narrative-body text-sm sm:text-[15.5px] text-slate-700 leading-[1.82]">${hobbiesText}</p>
+    </div>
+    <div class="p-5 sm:p-6 rounded-2xl bg-amber-50/50 border border-amber-200 border-l-4 border-l-amber-500">
+      <div class="text-xs font-bold text-amber-800 mb-2">돈 · 소비 성향 한 줄 진단</div>
+      <p class="narrative-body text-sm sm:text-[15.5px] text-slate-700 leading-[1.82]">${
+        big5.N >= 60 && big5.C < 55
+          ? `평소엔 가성비 따지며 잘 참다가도 <strong>스트레스받은 날 밤 '나한테 주는 보상'</strong> 명목으로 배달 음식이나 장바구니 결제를 누르기 쉬운 감정 소비형입니다. 반대로 내가 진짜 꽂힌 취미나 배움(개방성 ${big5.O}점)에는 1도 안 아끼고 지갑을 엽니다. 결제 전 <strong>'24시간 장바구니 묵히기'</strong>만 걸어둬도 후회 소비가 절반으로 줄어듭니다.`
+          : (big5.O >= 65
+            ? `물건을 쌓아두는 것보다 <strong>전시·여행·책·새로운 경험</strong>에 돈을 쓸 때 행복도가 가장 높습니다. 다만 호기심이 동할 때마다 새 장비나 강의를 한꺼번에 결제하는 '장비병'만 살짝 조심하면 아주 건강한 가치 소비를 하시는 편입니다.`
+            : `충동구매로 탕진하기보다 비교적 기준을 세워 계획적으로 소비하는 편입니다. 가끔은 아끼기만 하느라 지치지 않도록, 한 달에 한 번은 나를 위한 <strong>'무조건 써도 되는 소확행 예산'</strong>을 따로 떼어두세요.`)
+      }</p>
+    </div>
+    <div class="p-5 sm:p-6 rounded-2xl bg-teal-50/60 border border-teal-200 border-l-4 border-l-teal-700">
+      <div class="text-xs font-bold text-teal-800 mb-2">내일부터 딱 하나만 바꿔볼 5분 마이크로 루틴</div>
+      <p class="narrative-body text-sm sm:text-[15.5px] text-slate-700 leading-[1.82]">${
+        big5.N >= 65
+          ? `<strong>자기 전 5분 '감정 찌꺼기 비우기':</strong> 침대에 눕기 전 메모장이나 노트에 오늘 머릿속을 맴돈 걱정·서운함·할 일을 딱 3줄만 적고 폰을 뒤집어 두세요. 뇌가 "기록했으니 이제 잊어도 된다"고 인식해 밤사이 이불 킥이 확 줄어듭니다.`
+          : (big5.C < 55
+            ? `<strong>아침 5분 '오늘의 원픽 1개' 포스트잇:</strong> 거창한 투두리스트 대신 포스트잇 한 장에 "오늘 이것만 끝내면 무조건 성공!" 할 핵심 일 딱 1개만 적어 모니터나 책상에 붙여보세요. 완수감이 붙으면 나머지 일도 술술 풀립니다.`
+            : `<strong>점심 후 5분 '무목적 바깥 공기 쐬기':</strong> 늘 효율과 계획에 맞춰 달리느라 몸의 피로를 놓치기 쉽습니다. 하루 딱 5분만 이어폰도 빼고 하늘 보며 걸으면 오후 집중력이 완전히 달라집니다.`)
+      }</p>
+    </div>
+  `;
+}
+
+// =========================================================================
+// PDF EXPORT & SERVERLESS URL HASH SHARING (#r=...)
+// =========================================================================
+document.getElementById('savePdfBtn').addEventListener('click', () => {
+  const prevPage = state.currentRPage;
+  const prevTab = state.currentDomainTab;
+
+  // Temporarily reveal all pages and domain panels so print captures everything cleanly
+  document.querySelectorAll('.result-page').forEach(p => p.classList.remove('hidden'));
+  document.querySelectorAll('.domain-panel').forEach(p => p.classList.remove('hidden'));
+  Object.values(state.charts).forEach(ch => { if (ch && typeof ch.resize === 'function') ch.resize(); });
+
+  const restore = () => {
+    switchResultPage(prevPage);
+    switchDomainTab(prevTab, false);
+  };
+
+  window.addEventListener('afterprint', restore, { once: true });
+  setTimeout(() => {
+    try {
+      window.print();
+    } catch (e) {}
+    document.getElementById('pdfNotice').classList.remove('hidden');
+    setTimeout(restore, 800);
+  }, 120);
+});
+
+document.getElementById('downloadReportBtn').addEventListener('click', () => {
+  const prevPage = state.currentRPage;
+  const prevTab = state.currentDomainTab;
+  document.querySelectorAll('.result-page').forEach(p => p.classList.remove('hidden'));
+  document.querySelectorAll('.domain-panel').forEach(p => p.classList.remove('hidden'));
+
+  // Snapshot charts as images so the downloaded report works offline
+  const clone = document.getElementById('resultView').cloneNode(true);
+  clone.querySelectorAll('.no-print').forEach(el => el.remove());
+  const origCanvases = document.getElementById('resultView').querySelectorAll('canvas');
+  const cloneCanvases = clone.querySelectorAll('canvas');
+  origCanvases.forEach((c, i) => {
+    if (cloneCanvases[i] && c.width > 0 && c.height > 0) {
+      const img = document.createElement('img');
+      img.src = c.toDataURL('image/png');
+      img.style.maxWidth = '100%';
+      img.style.height = 'auto';
+      cloneCanvases[i].parentNode.replaceChild(img, cloneCanvases[i]);
+    }
+  });
+
+  switchResultPage(prevPage);
+  switchDomainTab(prevTab, false);
+
+  const reportHtml = `<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>PRISM 80 나의 통합 심리검사 결과</title><script src="https://cdn.tailwindcss.com/3.4.17"><\/script><style>body{font-family:'Noto Sans KR',sans-serif;background:#F1F5F9;padding:24px;word-break:keep-all;}.card-surface{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:24px;margin-bottom:20px;}.narrative-body strong{color:#0F172A;font-weight:700;background:linear-gradient(transparent 62%,rgba(20,184,166,0.24) 62%);padding:0 2px;}</style></head><body class="max-w-3xl mx-auto">${clone.innerHTML}</body></html>`;
+
+  const blob = new Blob([reportHtml], { type: 'text/html;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'PRISM80_결과리포트.html';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+
+function encodeResultHash(payload) {
+  const compact = {
+    k: payload.mbtiKnown ? 1 : 0,
+    m: payload.mbtiKnown ? payload.mbti.join('') : '',
+    b: payload.big5,
+    v: payload.via,
+    r: payload.riasec,
+    x: payload.validity
+  };
+  const json = JSON.stringify(compact);
+  return btoa(unescape(encodeURIComponent(json)));
+}
+
+function decodeResultHash(hashStr) {
+  try {
+    const raw = hashStr.replace(/^#r=/, '');
+    const json = decodeURIComponent(escape(atob(raw)));
+    const c = JSON.parse(json);
+    if (!c || !c.b || !c.v || !c.r || !c.x) return null;
+    return {
+      mbtiKnown: c.k === 1 && c.m.length === 4,
+      mbti: c.k === 1 && c.m.length === 4 ? c.m.split('') : [null, null, null, null],
+      big5: c.b,
+      via: c.v,
+      riasec: c.r,
+      validity: c.x
+    };
+  } catch (e) {
+    return null;
+  }
+}
+
+document.getElementById('shareResultBtn').addEventListener('click', () => {
+  if (!state.latestScores) return;
+  const encoded = encodeResultHash(state.latestScores);
+  const baseUrl = window.location.href.split('#')[0];
+  const shareUrl = `${baseUrl}#r=${encoded}`;
+  const toast = document.getElementById('shareToast');
+  const showToast = () => {
+    toast.classList.remove('hidden');
+    setTimeout(() => toast.classList.add('hidden'), 3500);
+  };
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(shareUrl).then(showToast).catch(() => {
+      fallbackCopy(shareUrl);
+      showToast();
+    });
+  } else {
+    fallbackCopy(shareUrl);
+    showToast();
+  }
+});
+
+function fallbackCopy(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); } catch (e) {}
+  document.body.removeChild(ta);
+}
+
+// Auto-load shared result if URL has #r=...
+window.addEventListener('DOMContentLoaded', () => {
+  if (window.location.hash && window.location.hash.startsWith('#r=')) {
+    const parsed = decodeResultHash(window.location.hash);
+    if (parsed) {
+      state.isSharedView = true;
+      sharedBanner.classList.remove('hidden');
+      renderAllResultSections(parsed, false, true);
+    }
+  }
+});
+</script>
+</body>
+</html>
